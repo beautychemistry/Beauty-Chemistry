@@ -28,6 +28,32 @@
       <details><summary>Original AI transcription</summary><pre>${escapeHTML(capture.originalExtractedText)}</pre></details>`;
   }
 
+  function intelligenceMarkup(dna) {
+    const intelligence = dna.intelligence;
+    if (!intelligence || !Array.isArray(intelligence.groups) || !intelligence.groups.length) {
+      return `<section class="formula-dna-intelligence" aria-label="Functional ingredient summary">
+        <h3>Functional ingredient summary</h3>
+        <p>No functional groups could be established from the recorded text and current reference data.</p>
+        <p>Ingredient lists cannot establish exact concentrations, formulation function or finished-product performance.</p>
+      </section>`;
+    }
+    const groups = intelligence.groups.map(group =>
+      `<li><strong>${escapeHTML(group.category)}</strong><span>${group.ingredients.map(escapeHTML).join(", ")}</span></li>`
+    ).join("");
+    return `<section class="formula-dna-intelligence" aria-label="Functional ingredient summary">
+      <h3>Functional ingredient summary</h3>
+      <p>Groups below describe roles represented in the curated reference, not measured amounts or a guaranteed formula outcome.</p>
+      <ul>${groups}</ul>
+      ${intelligence.unresolvedCount ? `<p>${intelligence.unresolvedCount} recorded ${intelligence.unresolvedCount === 1 ? "entry could" : "entries could"} not be assigned to a functional group and remains unresolved or ambiguous.</p>` : ""}
+      ${intelligence.activeIngredients?.length ? `<p><strong>Notable active context:</strong> ${intelligence.activeIngredients.map(escapeHTML).join(", ")}.</p>` : ""}
+      ${intelligence.fragranceIngredients?.length ? `<p><strong>Fragrance component:</strong> ${intelligence.fragranceIngredients.map(escapeHTML).join(", ")}. This is a formulation component, not a sensitivity finding.</p>` : ""}
+      ${intelligence.preservationIngredients?.length ? `<p><strong>Preservative context:</strong> ${intelligence.preservationIngredients.map(escapeHTML).join(", ")}.</p>` : ""}
+      ${intelligence.uvIngredients?.length ? `<p><strong>UV filter context:</strong> ${intelligence.uvIngredients.map(escapeHTML).join(", ")}.</p>` : ""}
+      <p><strong>Formulation overview:</strong> ${escapeHTML(intelligence.formulationOverview || "No formulation overview established.")}</p>
+      <p>Concentrations are unknown. Ingredient order and text alone cannot establish formulation effectiveness or individual suitability.</p>
+    </section>`;
+  }
+
   function entryMarkup(segment) {
     const resolved = segment.parsingStatus === "parsed" && segment.matchedCanonicalName &&
       ["matched_canonical", "matched_alias"].includes(segment.matchingStatus);
@@ -61,6 +87,7 @@
         <h2>Recorded list fingerprint</h2>
         <p>A visual record of ingredient-list entries, not a complete chemical formula or a measure of product performance, safety or suitability.</p></header>
       <div class="formula-dna-body">
+        ${intelligenceMarkup(dna)}
         <h3>Ingredients in recorded order</h3>
         ${dna.segments.length ? `<ol class="formula-dna-strand" role="list">${dna.segments.map(entryMarkup).join("")}</ol>` : `<p>No ingredient list entries are recorded.</p>`}
         <details class="formula-dna-original"><summary>Original ingredient-list text</summary><pre>${escapeHTML(dna.originalText)}</pre></details>

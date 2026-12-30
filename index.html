@@ -101,6 +101,7 @@
     }
     .hero-copy { position: relative; z-index: 1; max-width: 570px; }
     .hero p { max-width: 440px; margin-bottom: 24px; }
+    .hero-copy .hero-trust { max-width: 590px; margin: -10px 0 0; color: #817566; font-size: 10px; letter-spacing: .2px; }
     .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .button {
       display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 8px;
@@ -204,11 +205,18 @@
     .ingredient-notebook-note { margin: 8px 0 0; font-size: 11px; }
     .ingredient-library { margin-bottom: 19px; }
     .ingredient-library .search-wrap { max-width: 620px; margin-top: 13px; }
+    .ingredient-search-controls { display: grid; grid-template-columns: minmax(0, 620px) minmax(150px, 220px); gap: 9px; align-items: end; margin-top: 13px; }
+    .ingredient-search-controls .search-wrap { margin-top: 0; }
+    .ingredient-category-filter { min-height: 44px; }
     .ingredient-search-results { display: grid; max-width: 760px; gap: 8px; margin-top: 12px; }
     .ingredient-search-result { display: flex; width: 100%; min-height: 52px; flex-direction: column; justify-content: center; gap: 3px; padding: 10px 12px; border: 1px solid #eae2d7; background: #fffdfa; color: var(--ink); text-align: left; }
     .ingredient-search-result:hover { border-color: var(--champagne-deep); background: #f8f4ec; }
-    .ingredient-search-result strong { color: var(--espresso); font-size: 13px; }
-    .ingredient-search-result span { color: var(--muted); font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+    .ingredient-search-result strong { min-width: 0; color: var(--espresso); font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+    .ingredient-search-result .ingredient-result-role { color: var(--olive); font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+    .ingredient-search-result .ingredient-result-explanation { max-width: 680px; color: #65594d; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+    .ingredient-search-result .ingredient-result-meta { display: flex; min-width: 0; flex-wrap: wrap; gap: 5px 8px; align-items: center; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .ingredient-result-confidence { display: inline-flex; min-height: 24px; align-items: center; padding: 3px 7px; border: 1px solid #e8dece; border-radius: 20px; background: #f9f6f0; color: #75654f; }
+    .ingredient-search-feedback { margin: 2px 0 0; color: var(--olive); font-size: 11px; font-weight: 600; }
     .ingredient-inline-list { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 1px; margin-top: 6px; }
     .ingredient-text-trigger { min-height: 38px; padding: 6px 5px; border: 0; border-radius: 3px; background: transparent; color: var(--olive); font-size: 11px; text-align: left; text-decoration: underline; text-decoration-color: #d7c8b3; text-underline-offset: 3px; overflow-wrap: anywhere; }
     .ingredient-text-trigger:hover { background: #f8f4ec; color: var(--espresso); }
@@ -276,6 +284,18 @@
     .ingredient-summary { min-width: 0; margin: 0 0 20px; padding: 18px; border: 1px solid #e8dece; background: linear-gradient(135deg, #f8f4ec, #fffdfa 70%); overflow-wrap: anywhere; }
     .ingredient-summary > h3 { margin: 0; color: var(--espresso); font: 22px/1.25 Georgia, "Times New Roman", serif; }
     .ingredient-summary-intro { margin: 7px 0 0; color: #75695c; font-size: 12px; line-height: 1.6; }
+    .ingredient-preference-context { margin: 0 0 20px; padding: 15px 17px; border: 1px solid #dde2d2; background: #f7f8f2; }
+    .ingredient-preference-context h3 { margin: 0 0 7px; color: var(--olive); font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; }
+    .ingredient-preference-context p { margin: 6px 0 0; color: #65594d; font-size: 12px; line-height: 1.6; }
+    .ingredient-profile-overview { margin: 0 0 20px; padding: 18px; border: 1px solid #e2d8c8; background: linear-gradient(135deg, #faf7f1, #fffdfa); }
+    .ingredient-profile-kicker { color: var(--olive); font-size: 10px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
+    .ingredient-profile-overview h3 { margin: 8px 0 6px; color: var(--espresso); font: 24px/1.2 Georgia, serif; }
+    .ingredient-profile-overview p { margin: 6px 0; color: #65594d; font-size: 12px; line-height: 1.6; }
+    .ingredient-profile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 14px; }
+    .ingredient-profile-grid div { min-width: 0; padding: 10px; border: 1px solid #ece3d6; background: #fffdfa; }
+    .ingredient-profile-grid h4, .ingredient-profile-relevance h4 { margin: 0 0 5px; color: var(--olive); font-size: 9px; letter-spacing: .8px; text-transform: uppercase; }
+    .ingredient-profile-relevance { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e8dece; }
+    .ingredient-profile-generic { color: var(--muted) !important; }
     .ingredient-summary-block { min-width: 0; padding: 15px 0; border-top: 1px solid #e8dece; }
     .ingredient-summary-block:first-of-type { margin-top: 15px; }
     .ingredient-summary-block h4 { margin: 0 0 8px; color: var(--olive); font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; }
@@ -736,6 +756,11 @@
       .club-bingo-progress-label { font-size: 12px; }
     }
     @media (max-width: 600px) {
+      .ingredient-search-controls { grid-template-columns: 1fr; }
+      .ingredient-library { overflow: hidden; }
+      .ingredient-search-results { max-width: 100%; scroll-margin-bottom: 24px; }
+      .ingredient-search-result { min-width: 0; max-width: 100%; padding: 12px 13px; overflow-wrap: anywhere; }
+      .ingredient-profile-grid { grid-template-columns: 1fr; }
       #ingredient-dialog { width: 100%; max-width: none; max-height: min(90vh, 900px); margin: auto 0 0; border-right: 0; border-bottom: 0; border-left: 0; border-radius: 15px 15px 0 0; }
       .ingredient-dialog-body { padding-right: 19px; padding-left: 19px; }
       #ingredient-dialog .dialog-head { padding-right: 17px; padding-left: 19px; }
@@ -797,11 +822,12 @@
           <div class="hero-copy">
             <div class="eyebrow">The art of knowing your beauty</div>
             <h1 id="home-title">Beauty,<br>in good company.</h1>
-            <p>A thoughtful home for the products you love, the ingredients within them, and the rituals that make them yours.</p>
+            <p>Curate your products, understand the ingredients in your formulas and keep your beauty rituals organised—with honest context about what the information can and cannot tell you.</p>
             <div class="button-row">
               <button class="button" type="button" data-open-product>＋ &nbsp;Add to your shelf</button>
               <button class="button secondary" type="button" data-page-link="ingredients">Explore ingredients</button>
             </div>
+            <p class="hero-trust">Saved locally. Ingredient claims clearly graded. No medical or suitability conclusions.</p>
           </div>
         </div>
         <div class="stats-grid" aria-label="Collection summary">
@@ -909,8 +935,28 @@
           <div class="eyebrow">Independent ingredient search</div>
           <h2 id="ingredient-library-title" style="margin-top:8px">Ingredient Library</h2>
           <p>Search a standard INCI name or a recognised alternative name. Unverified ingredients remain clearly marked.</p>
-          <label class="search-wrap"><span class="hidden">Search the Ingredient Library</span><input id="ingredient-search" class="field" type="search" placeholder="Try Glycerin, Vitamin E, or Sodium Hyaluronate…" autocomplete="off" aria-controls="ingredient-search-results"></label>
-          <div id="ingredient-search-results" class="ingredient-search-results" aria-live="polite" aria-relevant="additions text"><p class="notice">Search the curated library by INCI name or recognised synonym.</p></div>
+          <div class="ingredient-search-controls">
+            <label class="search-wrap"><span class="hidden">Search the Ingredient Library</span><input id="ingredient-search" class="field" type="search" placeholder="Try Glycerin, Vitamin E, or Sodium Hyaluronate…" autocomplete="off" aria-controls="ingredient-search-results"></label>
+            <label class="field-label" for="ingredient-category-filter">Browse by role
+              <select id="ingredient-category-filter" class="select ingredient-category-filter" aria-label="Filter ingredients by category">
+                <option value="">All roles</option>
+                <option>Hydrating</option>
+                <option>Moisturising</option>
+                <option>Barrier support</option>
+                <option>Soothing</option>
+                <option>Exfoliating acids</option>
+                <option>Retinoids</option>
+                <option>Antioxidants</option>
+                <option>Brightening</option>
+                <option>Peptides</option>
+                <option>Cleansing agents</option>
+                <option>Preservatives</option>
+                <option>Fragrance</option>
+                <option>UV filters</option>
+              </select>
+            </label>
+          </div>
+          <div id="ingredient-search-results" class="ingredient-search-results" aria-live="polite" aria-relevant="additions text"><p class="notice">Search or choose a role to explore the curated library.</p></div>
         </section>
         <div id="ingredient-summary" class="stats-grid"></div>
         <div class="routine-layout" style="margin-top:19px">
@@ -1173,7 +1219,7 @@
     <div class="auth-dialog-content">
       <div class="eyebrow">Beauty Chemistry account</div>
       <h2 id="auth-dialog-title" style="margin-top:8px">Sign in</h2>
-      <p id="auth-dialog-copy" class="notice">Your browser collection stays intact. Signed-in changes can sync securely to this account.</p>
+      <p id="auth-dialog-copy" class="notice">Your browser collection stays intact. Signing in enables account sync and server-verified membership or trial status; it does not change product, ingredient or medical facts. Premium availability and external purchase/provider features are subject to verified service status.</p>
       <div id="auth-signed-in" class="auth-signed-in" hidden>
         <p id="auth-signed-in-email"></p>
         <p id="auth-membership-status" class="notice">Membership status unavailable.</p>
@@ -1641,6 +1687,7 @@
     let toastTimer;
     let barcodeTimer;
     let productSearchTimer;
+    let ingredientSearchTimer;
     let productSearchRequestId = 0;
     let catalogSearchResults = [];
     let barcodeRequestId = 0;
@@ -2311,41 +2358,102 @@
       $("#collection-insight-count").setAttribute("aria-label", `${shared.length} shared ${shared.length === 1 ? "ingredient" : "ingredients"}`);
     }
 
+    function ingredientSearchCardSummary(reference) {
+      const firstFunction = (reference.cosmeticClaims || []).find(claim =>
+        typeof claim.explanation === "string" && claim.explanation.trim());
+      if (firstFunction) return firstFunction.explanation;
+      if (typeof reference.simpleExplanation === "string" &&
+          !/generic|reference has not|exact matching|name used/i.test(reference.simpleExplanation) &&
+          reference.simpleExplanation.trim()) {
+        return reference.simpleExplanation;
+      }
+      if (typeof reference.description === "string" &&
+          !/no introduction|no specific plain-English|reference has not yet/i.test(reference.description) &&
+          reference.description.trim()) {
+        return reference.description;
+      }
+      return "A plain-English explanation is not yet verified for this ingredient.";
+    }
+
+    function ingredientSearchEvidenceLabel(reference) {
+      const grade = String(reference.evidenceCategory || reference.evidence || "Insufficient");
+      if (grade === "Strong") return "Strongly established function";
+      if (grade === "Moderate") return "Moderate evidence";
+      if (grade === "Limited") return "Limited evidence";
+      if (grade === "Mixed") return "Mixed evidence";
+      if (grade === "Insufficient") return "Evidence not established";
+      return `${grade} evidence`;
+    }
+
     function renderIngredientSearch() {
       const query = $("#ingredient-search").value.trim();
+      const category = $("#ingredient-category-filter")?.value || "";
       const results = $("#ingredient-search-results");
-      if (!query) {
-        results.innerHTML = `<p class="notice">Search the curated library by INCI name or recognised synonym.</p>`;
+      if (!query && !category) {
+        results.innerHTML = `<p class="notice">Search or choose a role to explore the curated library.</p>`;
         return;
       }
-      const matches = window.BeautyChemistryIngredients.searchIngredientKnowledge(query);
+      let matches = query
+        ? window.BeautyChemistryIngredients.searchIngredientKnowledge(query)
+        : [];
+      if (category) {
+        const referenceMap = new Map();
+        for (const reference of window.BeautyChemistryIngredients.ingredientKnowledge.values()) {
+          referenceMap.set(reference.inciName.toLocaleLowerCase(), reference);
+        }
+        for (const record of window.BeautyChemistryIngredients.ingredientLibraryData.records) {
+          const reference = window.BeautyChemistryIngredients.ingredientReferenceFor(record.inciName);
+          referenceMap.set(reference.inciName.toLocaleLowerCase(), reference);
+        }
+        const categoryMatches = [...referenceMap.values()].filter(reference =>
+          window.BeautyChemistryIngredients.ingredientCategoriesFor(reference).includes(category));
+        matches = query
+          ? matches.filter(reference =>
+              window.BeautyChemistryIngredients.ingredientCategoriesFor(reference).includes(category))
+          : categoryMatches;
+      }
       results.innerHTML = matches.length
-        ? matches.map(reference => {
+        ? `<p class="ingredient-search-feedback">${matches.length} ${matches.length === 1 ? "ingredient" : "ingredients"} ${category ? `in ${escapeHTML(category)} · ` : ""}${query ? `matching “${escapeHTML(query)}”` : "available"}</p>` +
+          matches.map(reference => {
           const normalizedQuery = query.toLocaleLowerCase();
-          const identity = window.BeautyChemistryIngredients.matchIngredientName(query);
+          const identity = query
+            ? window.BeautyChemistryIngredients.matchIngredientName(query)
+            : { status: "matched_canonical", matchedCanonicalName: reference.inciName };
           const confirmedIdentity = ["matched_canonical", "matched_alias"].includes(identity.status)
             && identity.matchedCanonicalName?.toLocaleLowerCase() === reference.inciName.toLocaleLowerCase();
-          const matchingSynonym = reference.synonyms.find(synonym =>
+          const matchingSynonym = (reference.synonyms || []).find(synonym =>
             synonym.toLocaleLowerCase() === normalizedQuery
           );
           const exactInciMatch = reference.inciName.toLocaleLowerCase() === normalizedQuery;
-          const matchLabel = confirmedIdentity && matchingSynonym
+          const matchLabel = !query
+            ? "Category match"
+            : confirmedIdentity && matchingSynonym
             ? `Recognised name: ${matchingSynonym}`
             : confirmedIdentity && exactInciMatch ? "Standardised INCI name" : "Partial name match";
           const niacinDistinction = normalizedQuery === "niacin" && reference.inciName.toLocaleLowerCase() === "niacinamide"
             ? " · Niacin (nicotinic acid) is a distinct ingredient"
             : "";
-          const functions = reference.functions.length ? reference.functions.join(", ") : "Cosmetic function not verified";
+          const firstFunction = (reference.cosmeticClaims || []).find(claim => typeof claim.function === "string" && claim.function.trim())
+            || null;
+          const primaryRole = firstFunction?.function
+            || ((reference.functions || []).find(Boolean))
+            || "Primary role not yet verified";
+          const summary = ingredientSearchCardSummary(reference);
+          const evidenceLabel = ingredientSearchEvidenceLabel(reference);
           return `<button class="ingredient-search-result" type="button" data-ingredient="${escapeHTML(reference.inciName)}">
             <strong>${escapeHTML(reference.inciName)}</strong>
-            <span>${escapeHTML(matchLabel)} · ${escapeHTML(functions)} · ${escapeHTML(reference.evidenceCategory)} function evidence${escapeHTML(niacinDistinction)}</span>
+            <span class="ingredient-result-role">${escapeHTML(primaryRole)}</span>
+            <span class="ingredient-result-explanation">${escapeHTML(summary)}</span>
+            <span class="ingredient-result-meta"><span class="ingredient-result-confidence">${escapeHTML(evidenceLabel)}</span><span>${escapeHTML(matchLabel)}${escapeHTML(niacinDistinction)}</span><span>Open full explanation →</span></span>
           </button>`;
         }).join("")
-        : `<p class="notice">No verified library match for “${escapeHTML(query)}”. No ingredient-specific function, benefit, or safety conclusion has been inferred.</p>
-          <button class="ingredient-search-result" type="button" data-ingredient="${escapeHTML(query)}">
+        : `<p class="notice">${query
+            ? `No verified library match for “${escapeHTML(query)}”${category ? ` in ${escapeHTML(category)}` : ""}.`
+            : `No curated ingredients are currently available in ${escapeHTML(category)}.`} No ingredient-specific function, benefit or safety conclusion has been inferred.</p>
+          ${query ? `<button class="ingredient-search-result" type="button" data-ingredient="${escapeHTML(query)}">
             <strong>Open an information-limited profile for “${escapeHTML(query)}”</strong>
             <span>Insufficient verified information · no source or cosmetic function is claimed</span>
-          </button>`;
+          </button>` : ""}`;
     }
 
     function clubMonthNow() {
@@ -2619,6 +2727,38 @@
       </section>`;
     }
 
+    function ingredientPreferenceContextMarkup(note) {
+      const freeText = String(state.preferences || "").toLocaleLowerCase();
+      const savedClubPreferences = typeof clubState !== "undefined" ? clubState.preferences : {};
+      const profileChoices = Object.entries(savedClubPreferences || {})
+        .map(([, choice]) => String(choice || "").toLocaleLowerCase()).join(" ");
+      const context = `${freeText} ${profileChoices}`;
+      if (!context.trim()) return "";
+      const categories = window.BeautyChemistryIngredients.ingredientCategoriesFor(note);
+      const relevance = [];
+      if (/hydration|hydrating|dry|dryness|dehydrated/.test(context) &&
+          categories.includes("Hydrating")) {
+        relevance.push("Your saved preference context mentions hydration or dryness, and this ingredient is classified in the current reference as hydrating.");
+      }
+      if (/uneven|pigment|dark spot|brighten|dull/.test(context) &&
+          categories.includes("Brightening")) {
+        relevance.push("Your saved preference context mentions uneven-looking skin or pigmentation, and this ingredient has curated research context in that area.");
+      }
+      if (/fragrance|sensitive|sensitivity|irritat/.test(context)) {
+        relevance.push("Your saved preference context mentions sensitivity or fragrance. Check the profile's sourced sensitivity and formulation cautions before treating it as suitable for you.");
+      }
+      if (/barrier|ceramide|cocoon/.test(context) &&
+          categories.includes("Barrier support")) {
+        relevance.push("Your saved preference context mentions barrier or rich texture interests, and this ingredient is associated with barrier-support roles in the current reference.");
+      }
+      if (!relevance.length) return "";
+      return `<section class="ingredient-preference-context" aria-label="Personal relevance">
+        <h3>Why this may be relevant to your saved preferences</h3>
+        ${relevance.map(item => `<p>${escapeHTML(item)}</p>`).join("")}
+        <p>This is contextual information from saved preferences, not a diagnosis, allergy assessment or individual recommendation.</p>
+      </section>`;
+    }
+
     function openIngredient(ingredient, trigger) {
       const dialog = $("#ingredient-dialog");
       const alreadyOpen = dialog.open;
@@ -2653,6 +2793,26 @@
         ? note.commonApplications.map(application => `<div class="ingredient-claim-detail"><p>${escapeHTML(application.application || application)}</p>${application.evidenceCategory ? `<span class="ingredient-evidence-tag">${escapeHTML(application.evidenceCategory)} evidence</span>` : ""}${(application.sources || []).map(researchSourceMarkup).join("")}</div>`).join("")
         : `<p>Ingredient-specific product applications have not been independently curated. The registry function describes a cosmetic role, not the use or performance of a particular product.</p>`;
       const combinationData = note.ingredientCombinations || {};
+      const ingredientProfile = window.BeautyChemistryIngredients.ingredientProfileFor(note.inciName);
+      const relevance = window.BeautyChemistryIngredients.personalizedIngredientRelevance(
+        { freeText: state.preferences, preferences: typeof clubState !== "undefined" ? (clubState.preferences || {}) : {} },
+        ingredientProfile
+      );
+      const compatibilityList = [
+        ["Niacinamide", "Vitamin C"], ["Niacinamide", "Ascorbic Acid"],
+        ["Retinol", "Glycolic Acid"], ["Retinol", "Salicylic Acid"],
+        ["Salicylic Acid", "Glycolic Acid"], ["Retinol", "Ceramide NP"],
+        ["Retinol", "Panthenol"], ["Tocopherol", "Ascorbic Acid"],
+        ["Ceramide NP", "Panthenol"], ["Azelaic Acid", "Retinol"]
+      ].map(pair => window.BeautyChemistryIngredients.getIngredientCompatibility(pair[0], pair[1]))
+        .filter(item => [item.first, item.second].some(name =>
+          String(name).trim().toLocaleLowerCase() === String(note.inciName).trim().toLocaleLowerCase()))
+        .map(item => `<div class="ingredient-claim-detail">
+          <strong>${escapeHTML(item.first)} + ${escapeHTML(item.second)} · ${escapeHTML(item.type.replaceAll("-", " "))}</strong>
+          <p>${escapeHTML(item.explanation)}</p>
+          <p class="ingredient-evidence-rationale"><strong>Guidance:</strong> ${escapeHTML(item.guidance)}</p>
+          <span class="ingredient-evidence-tag">${escapeHTML(item.confidence)}</span>
+        </div>`).join("");
       const combinationGroups = [
         ["Commonly used together", combinationData.commonlyUsed || []],
         ["Potential formulation or irritation considerations", combinationData.considerations || []],
@@ -2702,6 +2862,18 @@
       $("#ingredient-dialog-content").innerHTML = `
         <div class="${returnToReport ? "" : "hidden"}"><button class="button secondary" type="button" data-return-product-intelligence>← Back to Product Intelligence</button></div>
         ${ingredientHeroMarkup(note)}
+        ${ingredientPreferenceContextMarkup(note)}
+        <section class="ingredient-profile-overview" aria-label="Plain-English ingredient overview">
+          <div class="ingredient-profile-kicker">${escapeHTML(ingredientProfile.category)}</div>
+          <h3>In simple terms</h3>
+          <p>${escapeHTML(ingredientProfile.simpleExplanation)}</p>
+          <div class="ingredient-profile-grid">
+            <div><h4>Primary role</h4><p>${escapeHTML(ingredientProfile.primaryFunction)}</p></div>
+            <div><h4>Why formulators use it</h4><p>${escapeHTML(ingredientProfile.formulators)}</p></div>
+            <div><h4>Potential benefits</h4><p>${escapeHTML(ingredientProfile.benefits)}</p></div>
+          </div>
+          ${relevance.matches.length ? `<div class="ingredient-profile-relevance"><h4>Why it may relate to your profile</h4>${relevance.matches.map(item => `<p>${escapeHTML(item)}</p>`).join("")}<p>${escapeHTML(relevance.disclaimer)}</p></div>` : `<p class="ingredient-profile-generic">A generic explanation is shown because no recorded preference creates a specific relevance for this ingredient.</p>`}
+        </section>
         ${ingredientEvidenceSummaryMarkup(note, sourceLinks, collectionSection)}
         <section class="ingredient-note-section"><h3>What it is</h3><p>${escapeHTML(note.whatItIs || "A specific material description has not been verified for this name.")}</p>${(note.whatItIsSources || []).map(researchSourceMarkup).join("")}${ingredientIllustrationMarkup(note, "identity")}</section>
         ${note.libraryRecordVersion ? `<section class="ingredient-note-section"><h3>Structured reference status</h3><p><strong>Library record:</strong> version ${escapeHTML(note.libraryRecordVersion)} · ${escapeHTML(note.referenceVerificationStatus)}.</p>${note.identityNotes?.map(item => `<p>${escapeHTML(item.text)}</p>${(item.sources || []).map(researchSourceMarkup).join("")}`).join("") || ""}${note.unknowns?.length ? `<p><strong>Not established in this record:</strong></p><ul>${note.unknowns.map(item => `<li>${escapeHTML(item.topic)}: ${escapeHTML(item.status)}.</li>`).join("")}</ul>` : ""}</section>` : ""}
@@ -2719,7 +2891,17 @@
         <section class="ingredient-note-section ingredient-limits"><h3>Safety assessment</h3>${safetyContent}</section>
         <section class="ingredient-note-section"><h3>Proposed mechanisms of action</h3>${mechanismContent}${ingredientIllustrationMarkup(note, "mechanisms")}</section>
         ${note.reviewSummaries?.length ? `<section class="ingredient-note-section"><h3>Review context</h3>${reviewContext}</section>` : ""}
-        <section class="ingredient-note-section"><h3>Ingredient combinations</h3>${combinationContent}<p class="ingredient-evidence-rationale">Products or routines that contain two ingredients are not, by themselves, evidence of a beneficial or harmful interaction.</p></section>
+        <section class="ingredient-note-section ingredient-limits"><h3>What to know</h3>
+          <p><strong>Limitations:</strong> ${escapeHTML(ingredientProfile.limitations)}</p>
+          <p><strong>Suitability cautions:</strong> ${escapeHTML(ingredientProfile.cautions)}</p>
+          <p><strong>Formulation considerations:</strong> ${escapeHTML(ingredientProfile.formulation)}</p>
+          <p><strong>Evidence confidence:</strong> ${escapeHTML(ingredientProfile.evidenceCategory)}</p>
+        </section>
+        <section class="ingredient-note-section"><h3>Ingredient combinations</h3>
+          ${compatibilityList || `<p>No curated pair-specific compatibility conclusion is available for this ingredient.</p>`}
+          ${combinationContent}
+          <p class="ingredient-evidence-rationale">Compatibility is different from chemical stability, irritation risk and routine suitability. Products or routines that contain two ingredients are not, by themselves, evidence of a beneficial or harmful interaction.</p>
+        </section>
         <details class="ingredient-detail-toggle">
           <summary>Scientific detail, evidence ratings &amp; source records</summary>
           <div class="ingredient-detail-content">
@@ -4161,7 +4343,13 @@
     });
     $("#shelf-search").addEventListener("input", renderProducts);
     $("#shelf-category").addEventListener("change", renderProducts);
-    $("#ingredient-search").addEventListener("input", renderIngredientSearch);
+    $("#ingredient-search").addEventListener("input", () => {
+      clearTimeout(ingredientSearchTimer);
+      const results = $("#ingredient-search-results");
+      if ($("#ingredient-search").value.trim()) results.innerHTML = `<p class="ingredient-search-feedback">Searching the curated library…</p>`;
+      ingredientSearchTimer = setTimeout(renderIngredientSearch, 140);
+    });
+    $("#ingredient-category-filter").addEventListener("change", renderIngredientSearch);
     $("#routine-form").addEventListener("submit", handleRoutineSubmit);
     $("#routine-cancel-edit").addEventListener("click", resetRoutineEditor);
     $("#club-diary-form").addEventListener("submit", handleClubDiarySubmit);

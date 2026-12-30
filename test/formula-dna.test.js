@@ -300,12 +300,24 @@ test("Formula DNA view preserves entry order, uncertainty and duplicate distinct
   assert.match(html, /Recorded segment: <span class="formula-dna-raw"> Glycerol<\/span>/);
   assert.match(html, /Original ingredient-list text<\/summary><pre>Aqua, Unknown; Water; Aqua; Glycerin; Glycerol; \?\?\?<\/pre>/);
   assert.match(html, /Incomplete or completeness unknown/);
+  assert.match(html, /Functional ingredient summary/);
+  assert.match(html, /Concentrations are unknown/);
   assert.match(html, /Method version 2 · Reference data ingredient-identities-2026-12-08-v1/);
   assert.ok(html.indexOf("Entry 1 ·") < html.indexOf("Entry 3 ·"));
   assert.ok(html.indexOf("Entry 3 ·") < html.indexOf("Entry 7 ·"));
   assert.equal(renderFormulaDNA(dna), html);
   assert.equal(JSON.stringify(product), before);
   assert.equal(JSON.stringify(dna), beforeDna);
+});
+
+test("Formula DNA view exposes notable active, fragrance and formulation context", () => {
+  const html = renderFormulaDNA(deriveFormulaDNA({
+    ingredients: "Aqua, Retinol, Salicylic Acid, Parfum"
+  }));
+  assert.match(html, /Notable active context/);
+  assert.match(html, /Fragrance component/);
+  assert.match(html, /Formulation overview/);
+  assert.match(html, /Concentrations are unknown/);
 });
 
 test("Formula DNA view distinguishes capture applicability and recorded list status", () => {

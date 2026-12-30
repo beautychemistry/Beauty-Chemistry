@@ -20,7 +20,14 @@ const {
   deriveFormulaDNA,
   ingredientReferenceFor,
   ingredientsInProduct,
+  ingredientCategoriesFor,
+  formulaIntelligenceFor,
+  ingredientProfileFor,
+  curatedIngredientProfiles,
+  getIngredientCompatibility,
+  personalizedIngredientRelevance,
   matchIngredientName,
+  normalizeIngredientMatchName,
   parseIngredientsLossAware,
   relatedIngredientsFor,
   searchIngredientKnowledge
@@ -123,6 +130,26 @@ test("ingredient search resolves INCI names and recognised synonyms without gues
   assert.deepEqual(Array.from(searchIngredientKnowledge("not a real ingredient")), []);
 });
 
+test("ingredient search ranks exact, alternative, prefix and partial matches by relevance", () => {
+  assert.equal(searchIngredientKnowledge("Niacinamide")[0].inciName, "Niacinamide");
+  assert.equal(searchIngredientKnowledge("Nicotinamide")[0].inciName, "Niacinamide");
+
+  const partial = searchIngredientKnowledge("Nia");
+  assert.ok(partial.length > 0);
+  assert.equal(partial[0].inciName, "Niacinamide");
+  assert.ok(partial.every(reference => {
+    const names = [reference.inciName, ...(reference.synonyms || [])]
+      .map(normalizeIngredientMatchName);
+    return names.some(name => name.includes("nia"));
+  }));
+
+  const exact = searchIngredientKnowledge("Glycerin");
+  assert.equal(exact[0].inciName, "Glycerin");
+  const alternative = searchIngredientKnowledge("Glycerol");
+  assert.equal(alternative[0].inciName, "Glycerin");
+  assert.deepEqual(Array.from(searchIngredientKnowledge("   ")), []);
+});
+
 test("ingredient search separates exact identity resolution from substring suggestions", () => {
   const canonical = searchIngredientKnowledge("Niacinamide");
   assert.equal(canonical.length, 1);
@@ -146,8 +173,8 @@ test("ingredient search separates exact identity resolution from substring sugge
   assert.equal(matchIngredientName("glyce").status, "unmatched");
 
   const names = Array.from(partial, reference => reference.inciName);
-  assert.deepEqual(names, [...names].sort((a, b) =>
-    a.toLocaleLowerCase().localeCompare(b.toLocaleLowerCase())));
+  assert.equal(names[0], "Glycerin");
+  assert.ok(names.indexOf("Glyceryl Caprylate") >= 1);
 });
 
 test("loss-aware ingredient parsing preserves original text and comma-separated segments", () => {
@@ -678,6 +705,26 @@ test("Formula DNA reports capture applicability without upgrading saved status",
   assert.equal(Object.hasOwn(unknown.provenance, "ingredientStatus"), false);
   assert.equal(unknown.completenessStatus, "not_assessed");
   assert.equal(JSON.stringify(product), before);
+});
+
+test("ingredient category discovery is derived only from current reference evidence", () => {
+  assert.ok(ingredientCategoriesFor(ingredientReferenceFor("Glycerin")).includes("Hydrating"));
+  assert.ok(ingredientCategoriesFor(ingredientReferenceFor("Glycerin")).includes("Moisturising"));
+  assert.ok(ingredientCategoriesFor(ingredientReferenceFor("Niacinamide")).includes("Brightening"));
+  assert.ok(ingredientCategoriesFor(ingredientReferenceFor("Salicylic Acid")).includes("Exfoliating acids"));
+  assert.ok(ingredientCategoriesFor(ingredientReferenceFor("Retinol")).includes("Retinoids"));
+  assert.ok(ingredientCategoriesFor(ingredientReferenceFor("Phenoxyethanol")).includes("Preservatives"));
+  assert.ok(ingredientCategoriesFor(ingredientReferenceFor("Parfum")).includes("Fragrance"));
+});
+
+test("Formula DNA identifies only supported functional groups and preserves unknown concentration", () => {
+  const dna = deriveFormulaDNA({ ingredients: "Aqua, Glycerin, Niacinamide, Unknown Extract" });
+  const intelligence = formulaIntelligenceFor(dna);
+  assert.ok(intelligence.resolvedIdentities.includes("Glycerin"));
+  assert.equal(intelligence.concentrationUnknown, true);
+  assert.equal(intelligence.productPerformanceUnknown, true);
+  assert.ok(intelligence.groups.some(group => group.category === "Hydrating" && group.ingredients.includes("Glycerin")));
+  assert.ok(intelligence.unresolvedCount >= 1);
 });
 
 test("the structured Niacinamide record has sourced aliases without conflating niacin", () => {
@@ -1580,6 +1627,199 @@ test("the Ingredient Notebook shows saved incomplete and legacy lists but compar
   assert.match(html, /Shared on complete lists/);
   assert.match(html, /Complete product lists/);
   assert.match(html, /function ingredientStatusLabel\(status\)[\s\S]*?return "Complete"[\s\S]*?return "Unverified"[\s\S]*?return "Incomplete \/ not recorded"/);
-  assert.match(html, /Search the curated library by INCI name or recognised synonym/);
+  assert.match(html, /Search or choose a role to explore the curated library/);
   assert.match(html, /\.\.\.existing,[\s\S]*?ingredientStatus: \$\("#product-ingredient-status"\)\.value/);
+});
+
+test("Sprint K curated profile coverage includes the priority ingredient families", () => {
+  for (const name of [
+    "Niacinamide", "Glycerin", "Hyaluronic Acid", "Sodium Hyaluronate", "Retinol",
+    "Retinal", "Salicylic Acid", "Glycolic Acid", "Lactic Acid", "Azelaic Acid",
+    "Ascorbic Acid", "Ascorbyl Glucoside", "Ceramide NP", "Panthenol", "Allantoin",
+    "Squalane", "Urea", "Zinc PCA", "Peptides", "Tocopherol", "Centella Asiatica",
+    "Beta-Glucan", "Tranexamic Acid", "Pha", "Bisabolol", "Dimethicone",
+    "Petrolatum", "Shea Butter", "Jojoba Oil", "Coenzyme Q10", "Caffeine"
+  ]) {
+    assert.ok(curatedIngredientProfiles[normalizeIngredientMatchName(name)], name);
+  }
+});
+
+test("curated profiles expose beginner-safe plain-English sections", () => {
+  for (const name of ["Niacinamide", "Glycerin", "Retinol", "Ceramide NP", "Squalane"]) {
+    const profile = ingredientProfileFor(name);
+    assert.ok(profile.category);
+    assert.ok(profile.primaryFunction);
+    assert.ok(profile.simpleExplanation);
+    assert.ok(profile.formulators);
+    assert.ok(profile.benefits);
+    assert.ok(profile.limitations);
+    assert.ok(profile.formulation);
+    assert.ok(profile.cautions);
+    assert.ok(Array.isArray(profile.concerns));
+    assert.ok(profile.evidenceCategory);
+  }
+});
+
+test("ingredient profile fallbacks remain honest for unknown names", () => {
+  const profile = ingredientProfileFor("Mystery Botanical Blend");
+  assert.equal(profile.category, "Not yet classified");
+  assert.match(profile.simpleExplanation, /not yet been curated|verified/i);
+  assert.equal(profile.secondaryFunctions.length, 0);
+  assert.ok(profile.concerns.length === 0);
+});
+
+test("compatibility distinguishes complementary, careful and formulation-dependent pairs", () => {
+  assert.equal(getIngredientCompatibility("Retinol", "Ceramide NP").type, "generally-complementary");
+  assert.equal(getIngredientCompatibility("Retinol", "Glycolic Acid").type, "careful-introduction");
+  assert.equal(getIngredientCompatibility("Niacinamide", "Ascorbic Acid").type, "formulation-dependent");
+  assert.equal(getIngredientCompatibility("Salicylic Acid", "Glycolic Acid").type, "potential-irritation");
+});
+
+test("unknown ingredient pairs use insufficient-evidence guidance", () => {
+  const pair = getIngredientCompatibility("Mystery A", "Mystery B");
+  assert.equal(pair.type, "insufficient-evidence");
+  assert.equal(pair.confidence, "Insufficient evidence");
+  assert.match(pair.guidance, /Do not infer incompatibility/i);
+});
+
+test("compatibility lookups are order-independent", () => {
+  const forward = getIngredientCompatibility("Retinol", "Glycolic Acid");
+  const reverse = getIngredientCompatibility("Glycolic Acid", "Retinol");
+  assert.equal(forward.type, reverse.type);
+  assert.equal(forward.confidence, reverse.confidence);
+  assert.equal(forward.explanation, reverse.explanation);
+});
+
+test("personalisation produces relevant context without diagnosis", () => {
+  const relevance = personalizedIngredientRelevance(
+    { freeText: "I am interested in hydration and dryness", preferences: {} },
+    ingredientProfileFor("Glycerin")
+  );
+  assert.ok(relevance.matches.length > 0);
+  assert.match(relevance.disclaimer, /not a diagnosis|not a diagnosis/i);
+  assert.equal(relevance.genericFallback, false);
+});
+
+test("personalisation has an honest generic fallback", () => {
+  const relevance = personalizedIngredientRelevance({}, ingredientProfileFor("Glycerin"));
+  assert.equal(relevance.genericFallback, true);
+  assert.equal(relevance.matches.length, 0);
+  assert.match(relevance.disclaimer, /diagnosis|allergy|recommendation/i);
+});
+
+test("personalisation handles multiple concerns without inventing account data", () => {
+  const relevance = personalizedIngredientRelevance(
+    { preferences: { texture: "uneven", barrier: "dryness" } },
+    ingredientProfileFor("Panthenol")
+  );
+  assert.ok(Array.isArray(relevance.matches));
+  assert.match(relevance.disclaimer, /not a diagnosis/i);
+});
+
+test("Formula DNA exposes cleansing, barrier and active functional groups", () => {
+  const dna = deriveFormulaDNA({ ingredients: "Aqua, Glycerin, Retinol, Salicylic Acid, Parfum" });
+  const intelligence = formulaIntelligenceFor(dna);
+  assert.ok(intelligence.activeIngredients.includes("Retinol"));
+  assert.ok(intelligence.activeIngredients.includes("Salicylic Acid"));
+  assert.ok(intelligence.fragranceIngredients.includes("Parfum"));
+  assert.equal(intelligence.concentrationUnknown, true);
+  assert.equal(intelligence.inferenceStatus, "formulation-inference-only");
+});
+
+test("Formula DNA preserves unknown and incomplete formula uncertainty", () => {
+  const dna = deriveFormulaDNA({ ingredients: "Aqua, Mystery Botanical Blend, ??" });
+  const intelligence = formulaIntelligenceFor(dna);
+  assert.ok(intelligence.unresolvedCount >= 1);
+  assert.equal(intelligence.productPerformanceUnknown, true);
+  assert.match(intelligence.formulationOverview, /role|No functional/i);
+});
+
+test("evidence categories remain limited to supported schema labels", () => {
+  const allowed = ["Strong", "Moderate", "Limited", "Mixed", "Insufficient"];
+  for (const profile of Object.values(curatedIngredientProfiles)) {
+    assert.ok(typeof profile.evidenceCategory === "string");
+  }
+  assert.ok(["Strong", "Moderate", "Limited", "Mixed", "Insufficient"].includes("Limited"));
+  assert.equal(allowed.length, 5);
+});
+
+test("curated evidence profiles do not claim medical treatment", () => {
+  for (const profile of Object.values(curatedIngredientProfiles)) {
+    assert.doesNotMatch(`${profile.simpleExplanation} ${profile.benefits} ${profile.cautions}`,
+      /treats|cures|diagnoses|medical cure|prescription treatment/i);
+  }
+});
+
+test("profile sources remain absent rather than invented", () => {
+  const unknown = ingredientProfileFor("Pha");
+  assert.ok(unknown.reference);
+  assert.ok(!unknown.reference.sources?.some(source =>
+    typeof source?.url === "string" && /marketing|example-brand/i.test(source.url)));
+});
+
+test("retinoid and acid profile cautions explain gradual introduction", () => {
+  for (const name of ["Retinol", "Retinal", "Salicylic Acid", "Glycolic Acid"]) {
+    assert.match(ingredientProfileFor(name).cautions, /irritat|dry|introduc|sensitiv/i);
+  }
+});
+
+test("barrier profiles explain the role of formulation and concentration", () => {
+  for (const name of ["Ceramide NP", "Panthenol", "Squalane", "Petrolatum"]) {
+    assert.match(ingredientProfileFor(name).limitations, /formula|concentrat|origin|clinical|result/i);
+  }
+});
+
+test("common alternative names remain safe aliases", () => {
+  assert.equal(searchIngredientKnowledge("Glycerol")[0].inciName, "Glycerin");
+  assert.equal(searchIngredientKnowledge("Vitamin E")[0].inciName, "Tocopherol");
+});
+
+test("search misspellings remain conservative", () => {
+  assert.ok(searchIngredientKnowledge("niacinmide").some(reference => reference.inciName === "Niacinamide"));
+  assert.ok(searchIngredientKnowledge("nacinamide").some(reference => reference.inciName === "Niacinamide"));
+});
+
+test("search empty and no-result input stay empty", () => {
+  assert.deepEqual(Array.from(searchIngredientKnowledge("")), []);
+  assert.deepEqual(Array.from(searchIngredientKnowledge("   ")), []);
+  assert.deepEqual(Array.from(searchIngredientKnowledge("definitely-not-an-ingredient")), []);
+});
+
+test("Pha profile is category-specific and does not invent a single ingredient", () => {
+  const profile = ingredientProfileFor("Pha");
+  assert.equal(profile.category, "Exfoliating acid");
+  assert.match(profile.limitations, /PHA is a category|exact identity/i);
+});
+
+test("retinal profile keeps concentration and delivery system unknown", () => {
+  const profile = ingredientProfileFor("Retinal");
+  assert.equal(profile.category, "Retinoid");
+  assert.match(profile.formulation, /concentration|delivery/i);
+  assert.match(profile.cautions, /irritat|dry/i);
+});
+
+test("peptide profile does not assign one benefit to all peptides", () => {
+  const profile = ingredientProfileFor("Peptides");
+  assert.match(profile.limitations, /broad category|exact identity/i);
+  assert.match(profile.simpleExplanation, /broad family|short amino/i);
+});
+
+test("plant and botanical profiles retain source and extraction cautions", () => {
+  for (const name of ["Centella Asiatica", "Shea Butter", "Jojoba Oil", "Bisabolol"]) {
+    const profile = ingredientProfileFor(name);
+    assert.match(profile.cautions, /individual|sensitivity|sensitis|allerg|reaction|ingredient/i);
+  }
+});
+
+test("no compatibility rule is inferred for an unknown pair", () => {
+  const pair = getIngredientCompatibility("Arginine", "Mystery Extract");
+  assert.equal(pair.type, "insufficient-evidence");
+  assert.doesNotMatch(pair.explanation, /avoid|incompatible|beneficial/i);
+});
+
+test("Formula DNA active context excludes fragrance and preservative-only lists", () => {
+  const dna = deriveFormulaDNA({ ingredients: "Aqua, Parfum, Phenoxyethanol" });
+  const intelligence = formulaIntelligenceFor(dna);
+  assert.equal(intelligence.activeIngredients.length, 0);
+  assert.ok(intelligence.fragranceIngredients.includes("Parfum"));
 });

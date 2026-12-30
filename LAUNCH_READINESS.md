@@ -138,6 +138,40 @@ Sprint H has prepared a structured iPhone customer-testing package:
 
 Automated browser tests cover the initial mobile journey, camera denial, manual entry and account UI. Real iPhone Safari, live Supabase and external-provider testing remain manual gates.
 
+## Sprint J ingredient intelligence and premium customer experience
+
+- Ingredient Explorer now supports role/category browsing, result feedback and mobile-safe search controls.
+- Formula DNA now presents a functional-group summary derived only from resolved identities and current reference categories.
+- Ingredient profiles can show contextual relevance for saved profile preferences without diagnosing or recommending suitability.
+- The overview and account copy now explain the application and membership boundaries more clearly.
+- Sprint J reports:
+  - `SPRINT_J_INGREDIENT_INTELLIGENCE_REPORT.md`
+  - `SPRINT_J_CUSTOMER_EXPERIENCE_REPORT.md`
+- Automated verification: 296 Node tests passed and 17 Playwright browser tests passed locally.
+- Live OpenAI, Supabase, payment-provider and real-device testing remain external gates.
+
+## Sprint J1 ingredient search relevance
+
+- Ingredient search now ranks exact INCI names, exact alternatives, prefixes, substrings and conservative close-spelling matches separately.
+- `Nia` prioritises Niacinamide rather than unrelated substring matches.
+- Search cards show the ingredient name, primary role, plain-English summary, understandable evidence confidence and an open-profile action.
+- Mobile cards wrap safely and have 390 px browser-viewport overflow coverage.
+- Sprint J1 report: `SPRINT_J1_SEARCH_RELEVANCE_REPORT.md`.
+
+## Sprint K intelligence upgrade
+
+- Added 33 structured curated ingredient profiles with plain-English sections, profile concerns, formulation cautions and evidence confidence.
+- Added compatibility classifications for complementary, careful-introduction, formulation-dependent and insufficient-evidence combinations.
+- Formula DNA now reports active, fragrance, preservative, UV, barrier and soothing formulation context while preserving uncertainty.
+- Personalisation uses only saved preferences and has a generic fallback.
+- No live database migration, deployment or membership entitlement change occurred.
+- Reports:
+  - `SPRINT_K_INTELLIGENCE_UPGRADE_REPORT.md`
+  - `SPRINT_K_INGREDIENT_EVIDENCE_REPORT.md`
+  - `SPRINT_K_CUSTOMER_EXPERIENCE_REPORT.md`
+  - `SPRINT_K_TEST_REPORT.md`
+- Automated verification: 325 Node tests passed and 19 browser tests passed locally.
+
 ## Sprint G MVP release candidate
 
 - Application release version: `1.0.0-rc.1`

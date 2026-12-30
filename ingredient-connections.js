@@ -801,6 +801,119 @@ import {
       skinBenefitEvidence: "Limited"
     }
   };
+  const curatedIngredientProfiles = {};
+  Object.assign(curatedIngredientProfiles, {
+    "retinaldehyde": {
+      commonName: "Retinal", category: "Retinoid", primaryFunction: "Retinoid skin-conditioning active",
+      secondaryFunctions: ["Texture appearance"], simpleExplanation: "A vitamin-A derivative used in controlled leave-on skincare formulas.",
+      formulators: "It is selected for retinoid activity while requiring stability and irritation management.",
+      benefits: "Research is more limited than for established prescription retinoids.", limitations: "The ingredient list does not reveal concentration or delivery system.",
+      concerns: ["Uneven texture", "Fine-line appearance"], cautions: "May cause dryness or irritation; introduce gradually.",
+      formulation: "Retinoid experience depends on concentration, delivery and routine load.", evidenceCategory: "Limited evidence"
+    },
+    "pha": {
+      commonName: "Polyhydroxy acid", category: "Exfoliating acid", primaryFunction: "Gentle surface exfoliation",
+      secondaryFunctions: ["Humectancy"], simpleExplanation: "A family of larger exfoliating acids used for measured surface renewal and hydration feel.",
+      formulators: "PHAs are used when formulators want exfoliation and humectancy with a less aggressive positioning.",
+      benefits: "Research explores smoother-looking texture and hydration.", limitations: "PHA is a category, not one ingredient; exact identity and concentration are formula-specific.",
+      concerns: ["Uneven texture", "Dryness"], cautions: "May still irritate or increase sun sensitivity.",
+      formulation: "Exact PHA identity, pH and concentration matter.", evidenceCategory: "Limited evidence"
+    },
+    "bisabolol": {
+      commonName: "Soothing skin-conditioning ingredient", category: "Soothing", primaryFunction: "Soothing skin conditioning",
+      secondaryFunctions: ["Fragrance or masking role"], simpleExplanation: "A cosmetic ingredient derived from or associated with chamomile-type plants and used for a comforting skin feel.",
+      formulators: "It is used for skin conditioning and sensory formulation roles.",
+      benefits: "Cosmetic use is associated with comfort; strong clinical benefit claims are not established here.",
+      limitations: "Botanical origin and fragrance context do not establish allergy safety.",
+      concerns: ["Sensitive-feeling skin", "Comfort"], cautions: "A botanical-derived ingredient can still cause individual sensitivity.",
+      formulation: "The complete formula and ingredient source matter.", evidenceCategory: "Insufficient evidence"
+    },
+    "dimethicone": {
+      commonName: "Silicone emollient", category: "Occlusive and emollient", primaryFunction: "Skin-protecting emollient",
+      secondaryFunctions: ["Texture smoothing", "Occlusive skin-feel"], simpleExplanation: "A silicone that helps smooth the skin feel and reduce the feeling of moisture loss.",
+      formulators: "It is used for stable spreadability and a non-greasy protective finish.",
+      benefits: "It supports soft skin-feel and can help seal a formula on the surface.",
+      limitations: "A protective skin-feel does not prove barrier repair or a clinical outcome.",
+      concerns: ["Dryness", "Barrier comfort", "Light texture preference"], cautions: "Most people tolerate it, though personal preferences and reactions vary.",
+      formulation: "Viscosity and surrounding ingredients affect finish.", evidenceCategory: "Function established, specific benefit not established"
+    },
+    "petrolatum": {
+      commonName: "Petroleum jelly", category: "Occlusive", primaryFunction: "Occlusive skin protectant",
+      secondaryFunctions: ["Moisture-loss support"], simpleExplanation: "A highly effective occlusive used to reduce moisture loss and protect dry-feeling skin.",
+      formulators: "It is selected for a strong protective finish and formula simplicity.",
+      benefits: "It supports barrier comfort and moisture retention in many contexts.",
+      limitations: "It can feel heavy and does not add active hydration by itself. Finished formula and texture determine experience.",
+      concerns: ["Dryness", "Barrier comfort"], cautions: "Generally low-irritation but a heavy finish is not preferred by everyone.",
+      formulation: "It may be blended with lighter emollients.", evidenceCategory: "Supported but context-dependent"
+    },
+    "shea butter": {
+      commonName: "Shea butter", category: "Emollient and occlusive", primaryFunction: "Emollient lipid",
+      secondaryFunctions: ["Occlusive skin-feel", "Texture"], simpleExplanation: "A plant-derived lipid used to soften and protect the skin feel.",
+      formulators: "It provides richness, emolliency and a creamy formula texture.",
+      benefits: "It supports comfort for dry-feeling skin.", limitations: "Plant origin and refining level affect composition and sensory experience.",
+      concerns: ["Dryness", "Barrier comfort", "Rich texture preference"], cautions: "Individual sensitivity or nut-allergy concerns should be discussed with a healthcare professional.",
+      formulation: "The butter blend, refined form and formula percentage affect finish.", evidenceCategory: "Limited evidence"
+    },
+    "jojoba oil": {
+      commonName: "Jojoba seed oil", category: "Emollient", primaryFunction: "Emollient oil",
+      secondaryFunctions: ["Occlusive skin-feel"], simpleExplanation: "A liquid wax ester used to soften and smooth the skin feel.",
+      formulators: "It is selected for a stable, spreadable lipid profile.",
+      benefits: "It provides emollient comfort and can improve a formula's feel.",
+      limitations: "It does not establish a clinical effect or that every formula suits every person.",
+      concerns: ["Dryness", "Comfort"], cautions: "Plant-oil sensitivity remains possible.",
+      formulation: "Blend composition and skin feel vary.", evidenceCategory: "Limited evidence"
+    },
+    "coenzyme q10": {
+      commonName: "Ubiquinone", category: "Antioxidant", primaryFunction: "Antioxidant",
+      secondaryFunctions: ["Skin conditioning"], simpleExplanation: "An antioxidant ingredient used in cosmetic formulas, although evidence for a major visible skin result is limited.",
+      formulators: "It is chosen for antioxidant positioning and stability considerations.",
+      benefits: "Cosmetic literature explores antioxidant context.", limitations: "It does not establish a guaranteed anti-aging or medical benefit.",
+      concerns: ["Antioxidant interest"], cautions: "Individual sensitivity or formula incompatibility may occur.",
+      formulation: "Stability and delivery system matter.", evidenceCategory: "Limited evidence"
+    },
+    "caffeine": {
+      commonName: "Caffeine", category: "Conditioning active", primaryFunction: "Cosmetic skin-conditioning ingredient",
+      secondaryFunctions: ["Temporary appearance support"], simpleExplanation: "A commonly used cosmetic ingredient studied for temporary appearance effects around the eyes or skin.",
+      formulators: "It is used in lightweight gels and eye-area formulas.",
+      benefits: "It may contribute to temporary appearance effects in some formulations.",
+      limitations: "Temporary cosmetic effects do not establish medical benefit or long-term tissue change.",
+      concerns: ["Tired-looking appearance"], cautions: "Eye-area irritation is possible.",
+      formulation: "Concentration and delivery vehicle affect experience.", evidenceCategory: "Limited evidence"
+    },
+    "peptides": {
+      commonName: "Peptide", category: "Peptide", primaryFunction: "Formula-specific skin conditioning",
+      secondaryFunctions: ["Appearance support"], simpleExplanation: "A broad family of short amino-acid chains used for different cosmetic formulation roles.",
+      formulators: "Exact peptide identity determines possible use; broad INCI terms are not enough to compare them.",
+      benefits: "Some peptides have studied cosmetic applications, but results vary by identity.",
+      limitations: "Peptide is a broad category. This profile does not assign one benefit to every peptide.",
+      concerns: ["Uneven texture", "Fine-line appearance"], cautions: "Individual response varies.",
+      formulation: "Exact identity and concentration are essential.", evidenceCategory: "Insufficient evidence"
+    },
+    "centella asiatica": {
+      commonName: "Centella or cica", category: "Botanical soothing", primaryFunction: "Botanical skin conditioning",
+      secondaryFunctions: ["Comfort"], simpleExplanation: "A plant extract used in cosmetic formulas for comfort and soothing positioning.",
+      formulators: "It is selected for botanical comfort and formula differentiation.",
+      benefits: "Research explores comfort and barrier-support contexts.", limitations: "Extract composition varies by source and processing.",
+      concerns: ["Sensitive-feeling skin", "Dryness"], cautions: "Plant extracts can still contain sensitising components.",
+      formulation: "Extract type and concentration are not established by a common name.", evidenceCategory: "Insufficient evidence"
+    },
+    "beta-glucan": {
+      commonName: "Beta glucan", category: "Soothing and humectant", primaryFunction: "Skin-conditioning humectant",
+      secondaryFunctions: ["Comfort"], simpleExplanation: "A polysaccharide used for hydration feel and soothing comfort in cosmetic formulas.",
+      formulators: "It is used in gels and moisturisers for texture and comfort positioning.",
+      benefits: "It is studied for hydration and comfort context.", limitations: "Exact molecular identity and concentration affect function.",
+      concerns: ["Dryness", "Sensitive-feeling skin"], cautions: "Individual reaction remains possible.",
+      formulation: "Source, molecular weight and formula concentration matter.", evidenceCategory: "Limited evidence"
+    },
+    "tranexamic acid": {
+      commonName: "Cosmetic tone-support active", category: "Brightening", primaryFunction: "Cosmetic appearance active",
+      secondaryFunctions: ["Uneven-tone appearance"], simpleExplanation: "A cosmetic active explored for uneven-looking tone and discolouration appearance.",
+      formulators: "It is used in specialised leave-on formulas and is not a universal substitute for every tone-support active.",
+      benefits: "Some cosmetic research explores tone appearance.", limitations: "It does not diagnose or treat pigmentation conditions.",
+      concerns: ["Uneven-looking tone"], cautions: "Individual irritation or sensitivity is possible.",
+      formulation: "Concentration and delivery system determine use.", evidenceCategory: "Limited evidence"
+    }
+  });
   for (const [ingredientKey, research] of Object.entries(reviewedResearch)) {
     const reference = ingredientKnowledge.get(ingredientKey);
     if (!reference) throw new Error(`Curated research has no matching ingredient reference for ${ingredientKey}.`);
@@ -1045,6 +1158,502 @@ import {
   const formulaDNAMethodVersion = "2";
   const formulaDNAReferenceVersion = "ingredient-identities-2026-12-08-v1";
 
+  function ingredientCategoriesFor(reference) {
+    if (!reference || typeof reference !== "object") return [];
+    const name = normalizeIngredientName(reference.inciName || reference.name || "");
+    const functions = [
+      ...(reference.cosmeticClaims || []).map(claim => String(claim.function || "")),
+      ...(reference.functions || [])
+    ].map(value => normalizeIngredientName(value));
+    const claimText = [
+      ...((reference.skinBenefitClaims || []).map(claim => `${claim.claim || ""} ${claim.claim || ""} ${claim.evidenceDetail || ""}`)),
+      ...((reference.scientificInformation || []).map(item => `${item.topic || ""} ${item.summary || ""}`))
+    ].join(" ").toLocaleLowerCase();
+    const categories = new Set();
+
+    if (functions.some(value => value.includes("humectant")) || /hydration|skin hydration/.test(claimText)) {
+      categories.add("Hydrating");
+    }
+    if (functions.some(value => value.includes("emollient")) || functions.some(value => value.includes("occlusive")) ||
+        ["glycerin", "hyaluronic acid", "sodium hyaluronate", "ceramide np", "panthenol"].includes(name)) {
+      categories.add("Moisturising");
+    }
+    if (functions.some(value => value.includes("skin protecting")) ||
+        ["dimethicone", "ceramide np", "panthenol", "allantoin"].includes(name)) {
+      categories.add("Barrier support");
+    }
+    if (["salicylic acid", "glycolic acid", "lactic acid", "mandelic acid"].includes(name)) {
+      categories.add("Exfoliating acids");
+    }
+    if (/^retinol$|^retinyl /i.test(name) || name.includes("tretinoin")) {
+      categories.add("Retinoids");
+    }
+    if (/antioxidant/.test(functions.join(" ")) || ["tocopherol", "ascorbic acid", "sodium ascorbyl phosphate"].includes(name)) {
+      categories.add("Antioxidants");
+    }
+    if (/allantoin|bisabolol|panthenol/.test(name) || /soothing|calming/.test(claimText)) {
+      categories.add("Soothing");
+    }
+    if (/pigment|lighten|hyperpigment|uneven|yellowing/.test(claimText) ||
+        ["niacinamide", "vitamin c", "ascorbic acid", "sodium ascorbyl phosphate"].includes(name)) {
+      categories.add("Brightening");
+    }
+    if (/peptide/.test(name)) categories.add("Peptides");
+    if (functions.some(value => value.includes("preservative")) || functions.some(value => value.includes("antimicrobial"))) {
+      categories.add("Preservatives");
+    }
+    if (functions.some(value => value.includes("fragrance") || value.includes("perfuming")) || name === "parfum") {
+      categories.add("Fragrance");
+    }
+    if (functions.some(value => value.includes("uv filter") || value.includes("sunscreen"))) {
+      categories.add("UV filters");
+    }
+    if (functions.some(value => value.includes("cleansing"))) categories.add("Cleansing agents");
+    return [...categories];
+  }
+
+  Object.assign(curatedIngredientProfiles, {
+    "niacinamide": {
+      commonName: "Niacinamide / vitamin B3",
+      category: "Brightening and barrier-support active",
+      primaryFunction: "Barrier-support and conditioning ingredient",
+      secondaryFunctions: ["Sebum and appearance support", "Research context for uneven-looking skin"],
+      simpleExplanation: "A water-soluble form of vitamin B3 used in many skincare products to support the look of the skin and condition the skin barrier.",
+      formulators: "It is used in leave-on and rinse-off formulas because it is versatile, typically easy to formulate and not tied to a single texture.",
+      benefits: "Research has explored its relevance to uneven-looking tone, texture and sebum appearance. Individual finished-product results vary.",
+      limitations: "Benefits depend on the tested formula, concentration and individual response. Presence in an ingredient list does not establish a clinical result.",
+      concerns: ["Uneven-looking skin", "Dryness or barrier interest", "Oily-looking skin"],
+      cautions: "Usually introduced alongside other actives in many formulas, but irritation can still occur when a routine contains several potentially irritating products.",
+      formulation: "Concentration and the full formula affect experience. It is not possible to infer concentration or efficacy from ingredient order alone.",
+      evidenceCategory: "Supported but context-dependent"
+    },
+    "glycerin": {
+      commonName: "Glycerine",
+      category: "Humectant",
+      primaryFunction: "Humectant",
+      secondaryFunctions: ["Skin conditioning", "Texture and spread support"],
+      simpleExplanation: "A widely used moisture-attracting ingredient that helps formulas hold water and leaves skin-feel textures more comfortable.",
+      formulators: "It improves hydration feel, formula stability and application without requiring a heavy texture.",
+      benefits: "Studies and reviews associate glycerin-containing preparations with hydration and barrier-related properties.",
+      limitations: "The exact result depends on concentration, vehicle, climate and the complete routine.",
+      concerns: ["Dryness", "Dehydrated-looking skin", "Barrier support"],
+      cautions: "Generally well tolerated, though a personal reaction to a finished product can occur.",
+      formulation: "Concentration and surrounding humectants and emollients affect the finished feel.",
+      evidenceCategory: "Supported but context-dependent"
+    },
+    "hyaluronic acid": {
+      commonName: "Hyaluronic acid",
+      category: "Humectant",
+      primaryFunction: "Humectant",
+      secondaryFunctions: ["Water-binding", "Skin-feel conditioning"],
+      simpleExplanation: "A water-binding ingredient used to improve the hydrated feel of skin and the glide of a product.",
+      formulators: "Different forms and molecular weights are selected for hydration feel, texture and formulation stability.",
+      benefits: "Topical hyaluronic-acid formulas have been studied for hydration and skin-quality appearance.",
+      limitations: "Evidence concerns diverse forms and formulations; an ingredient list cannot establish molecular weight or concentration.",
+      concerns: ["Dryness", "Dehydrated-looking skin", "Comfort"],
+      cautions: "Individual response varies. Dry, low-humidity conditions may affect the perceived experience.",
+      formulation: "Form varies by molecular weight and salt form. Sodium Hyaluronate is related but distinct.",
+      evidenceCategory: "Supported but context-dependent"
+    },
+    "sodium hyaluronate": {
+      commonName: "Sodium salt of hyaluronic acid",
+      category: "Humectant",
+      primaryFunction: "Humectant",
+      secondaryFunctions: ["Water-binding", "Skin conditioning"],
+      simpleExplanation: "A sodium salt form of hyaluronic acid used to add a hydrated, smooth skin feel.",
+      formulators: "It is selected for water compatibility and the texture of a finished formula.",
+      benefits: "Topical studies of hyaluronic-acid formulations support hydration and appearance-related outcomes.",
+      limitations: "It is not interchangeable with every hyaluronic-acid form or molecular weight.",
+      concerns: ["Dryness", "Dehydrated-looking skin"],
+      cautions: "Individual reactions are uncommon but possible with the complete product.",
+      formulation: "Concentration and molecular weight are not visible from the INCI list.",
+      evidenceCategory: "Supported but context-dependent"
+    },
+    "retinol": {
+      commonName: "Vitamin A",
+      category: "Retinoid",
+      primaryFunction: "Retinoid skin-conditioning active",
+      secondaryFunctions: ["Texture appearance", "Uneven-looking tone"],
+      simpleExplanation: "A vitamin-A derivative used in leave-on skincare to influence how skin looks and feels over time.",
+      formulators: "It is used in carefully stabilised, often encapsulated or buffered formulas because it can degrade and irritate.",
+      benefits: "Some controlled studies and reviews explore improvements in fine-line or texture appearance.",
+      limitations: "Evidence varies across retinoid derivatives and finished formulas. Sun protection and gradual introduction are important practical considerations.",
+      concerns: ["Uneven texture", "Fine-line appearance", "Uneven-looking tone"],
+      cautions: "May cause dryness or irritation. Introduce gradually and avoid assuming compatibility with many other strong actives.",
+      formulation: "Concentration, derivative, delivery system and pH or stability systems affect experience.",
+      evidenceCategory: "Limited evidence"
+    },
+    "retinal": {
+      commonName: "Retinaldehyde",
+      category: "Retinoid",
+      primaryFunction: "Retinoid skin-conditioning active",
+      secondaryFunctions: ["Texture appearance"],
+      simpleExplanation: "A vitamin-A retinoid used in skincare for a more direct retinoid experience than some gentler derivatives.",
+      formulators: "Formulators use it in controlled systems because stability and irritation potential depend on the formula.",
+      benefits: "Research is more limited than for established prescription retinoids.",
+      limitations: "Concentration and trial data are not visible from an ingredient list.",
+      concerns: ["Uneven texture", "Fine-line appearance"],
+      cautions: "May irritate; introduce slowly and separate it from exfoliating or potentially irritating actives if your skin feels sensitive.",
+      formulation: "Delivery system and stability systems matter.",
+      evidenceCategory: "Limited evidence"
+    },
+    "salicylic acid": {
+      commonName: "BHA",
+      category: "Exfoliating acid",
+      primaryFunction: "Exfoliating acid",
+      secondaryFunctions: ["Oil-soluble pore-cleansing role"],
+      simpleExplanation: "A beta-hydroxy acid used to loosen the build-up of dead surface cells and support a clearer-looking appearance.",
+      formulators: "It is used when its oil solubility and pH-dependent behaviour are useful in a formula.",
+      benefits: "It is used for exfoliation and is commonly included in products for oily or blemish-practical skincare.",
+      limitations: "It does not diagnose or treat skin disease, and a finished product is not interchangeable with another at a similar INCI position.",
+      concerns: ["Clogged-looking texture", "Uneven surface feel", "Oily-looking skin"],
+      cautions: "Can irritate or increase dryness, especially alongside repeated exfoliation or strong retinoids.",
+      formulation: "pH, concentration, rinse-off versus leave-on use and other actives change the experience.",
+      evidenceCategory: "Supported but context-dependent"
+    },
+    "glycolic acid": {
+      commonName: "AHA",
+      category: "Exfoliating acid",
+      primaryFunction: "Exfoliating acid",
+      secondaryFunctions: ["Surface renewal", "Texture appearance"],
+      simpleExplanation: "An alpha-hydroxy acid that helps loosen the bonds of surface skin cells for smoother-looking texture.",
+      formulators: "It is used for exfoliation and may improve the feel or appearance of a formula's user experience.",
+      benefits: "Research explores smoother-looking texture and uneven-looking tone.",
+      limitations: "Concentration and pH strongly influence experience.",
+      concerns: ["Uneven texture", "Uneven-looking tone"],
+      cautions: "Can increase irritation or sensitivity, particularly alongside other exfoliating actives or retinoids.",
+      formulation: "pH and concentration are essential but are not disclosed by an ingredient list.",
+      evidenceCategory: "Supported but context-dependent"
+    },
+    "lactic acid": {
+      commonName: "AHA",
+      category: "Exfoliating acid",
+      primaryFunction: "Exfoliating acid",
+      secondaryFunctions: ["Surface hydration and smoothing"],
+      simpleExplanation: "An alpha-hydroxy acid used for gentle surface exfoliation and a smoother-looking finish.",
+      formulators: "It can support exfoliation while also contributing to formulation texture.",
+      benefits: "Research explores smoother, more even-looking skin and hydration context.",
+      limitations: "Product strength depends on concentration and pH.",
+      concerns: ["Uneven texture", "Dryness"],
+      cautions: "Can irritate when combined with repeated exfoliating or retinoid use.",
+      formulation: "Leave-on versus rinse-off use and pH are meaningful.",
+      evidenceCategory: "Supported but context-dependent"
+    },
+    "mandelic acid": {
+      commonName: "AHA",
+      category: "Exfoliating acid",
+      primaryFunction: "Exfoliating acid",
+      secondaryFunctions: ["Surface texture support"],
+      simpleExplanation: "A larger-molecule alpha-hydroxy acid commonly used for measured surface exfoliation.",
+      formulators: "Its slower penetration may make it useful in some lower-irritation positioning, but finished experience remains formula-dependent.",
+      benefits: "It is studied in cosmetic contexts for surface texture and tone appearance.",
+      limitations: "A larger molecule does not guarantee a gentler or safer finished product.",
+      concerns: ["Uneven texture", "Uneven-looking tone"],
+      cautions: "Can still increase dryness or irritation.",
+      formulation: "Concentration, pH and routine load determine practical experience.",
+      evidenceCategory: "Limited evidence"
+    },
+    "azelaic acid": {
+      commonName: "Dicarboxylic acid",
+      category: "Cosmetic active",
+      primaryFunction: "Conditioning and appearance active",
+      secondaryFunctions: ["Uneven-tone appearance", "Textural support"],
+      simpleExplanation: "A dicarboxylic acid used in skincare for uneven-looking tone and texture.",
+      formulators: "It can be used in leave-on formulas but is challenging to formulate due to solubility and texture.",
+      benefits: "Clinical and cosmetic research has explored tone and blemish-practical contexts.",
+      limitations: "Medical or prescription use is outside this reference; concentration and vehicle matter.",
+      concerns: ["Uneven-looking tone", "Uneven texture"],
+      cautions: "Stinging or redness can occur, especially in sensitive or frequently exfoliating routines.",
+      formulation: "Finished concentration and delivery system matter.",
+      evidenceCategory: "Supported but context-dependent"
+    },
+    "ascorbic acid": {
+      commonName: "Vitamin C",
+      category: "Antioxidant",
+      primaryFunction: "Antioxidant",
+      secondaryFunctions: ["Uneven-tone appearance"],
+      simpleExplanation: "The most familiar form of vitamin C, used as an antioxidant and in cosmetic products for uneven-looking tone.",
+      formulators: "It is used because it can be active, but it is also difficult to stabilise and may feel irritating at some concentrations or pH values.",
+      benefits: "Research explores antioxidant activity and visible tone and texture appearance.",
+      limitations: "Formula stability and concentration influence experience; a shelf ingredient does not prove an active level.",
+      concerns: ["Uneven-looking tone", "Antioxidant interest"],
+      cautions: "Oxidises over time and can sting or irritate; separate it from potentially irritating actives if sensitivity occurs.",
+      formulation: "pH, concentration and packaging are essential.",
+      evidenceCategory: "Supported but context-dependent"
+    },
+    "ascorbyl glucoside": {
+      commonName: "Vitamin C derivative",
+      category: "Antioxidant",
+      primaryFunction: "Antioxidant derivative",
+      secondaryFunctions: ["Uneven-tone appearance"],
+      simpleExplanation: "A more stable vitamin-C derivative used for gradual antioxidant and tone-appearance support.",
+      formulators: "It is chosen for better stability and formulation flexibility than some direct vitamin C forms.",
+      benefits: "Cosmetic research explores gradual tone and antioxidant support.",
+      limitations: "Conversion and finished-product performance depend on formulation.",
+      concerns: ["Uneven-looking tone", "Gentler antioxidant interest"],
+      cautions: "Individual sensitivity remains possible.",
+      formulation: "Stability and delivery influence practical performance.",
+      evidenceCategory: "Limited evidence"
+    },
+    "ceramide np": {
+      commonName: "Ceramide",
+      category: "Barrier-support lipid",
+      primaryFunction: "Barrier-support skin conditioning",
+      secondaryFunctions: ["Moisturising", "Occlusive texture support"],
+      simpleExplanation: "A skin-identical lipid used to support the feel and appearance of a healthy moisture barrier.",
+      formulators: "Ceramides are combined with cholesterol and fatty acids or moisturising agents to create balanced barrier-support formulas.",
+      benefits: "Barrier-support research explores comfort and reduced moisture loss in formula contexts.",
+      limitations: "A ceramide name does not establish concentration or a clinically complete barrier-lipid blend.",
+      concerns: ["Dryness", "Barrier support", "Sensitive-feeling skin"],
+      cautions: "Usually designed for comfort, but reactions to an entire formula can occur.",
+      formulation: "Lipid ratios and the delivery vehicle affect experience.",
+      evidenceCategory: "Supported but context-dependent"
+    },
+    "panthenol": {
+      commonName: "Pro-vitamin B5",
+      category: "Soothing and barrier-support ingredient",
+      primaryFunction: "Skin-conditioning and comfort",
+      secondaryFunctions: ["Humectancy", "Barrier-support context"],
+      simpleExplanation: "A vitamin-B5 derivative used to support a comfortable, moisturised skin feel.",
+      formulators: "It is widely used for its compatibility and its ability to improve formula comfort.",
+      benefits: "Cosmetic use is associated with hydration and comforting effects.",
+      limitations: "Finished-product outcome depends on concentration and formula.",
+      concerns: ["Dryness", "Barrier support", "Sensitive-feeling skin"],
+      cautions: "Generally well tolerated, though individual allergy or sensitivity is possible.",
+      formulation: "Works with humectants and emollients, but concentration is not disclosed.",
+      evidenceCategory: "Supported but context-dependent"
+    },
+    "allantoin": {
+      commonName: "Soothing skin-conditioning ingredient",
+      category: "Soothing",
+      primaryFunction: "Skin conditioning",
+      secondaryFunctions: ["Comfort", "Texture support"],
+      simpleExplanation: "A widely used cosmetic comfort ingredient associated with soothing and conditioning skin-feel.",
+      formulators: "It is selected for mild formulation roles and consumer comfort positioning.",
+      benefits: "It is used for a soothing, conditioning skin feel.",
+      limitations: "Cosmetic comfort does not establish a medical benefit or individual suitability.",
+      concerns: ["Sensitive-feeling skin", "Dryness"],
+      cautions: "Individual sensitivity is possible.",
+      formulation: "Experience depends on the full formula.",
+      evidenceCategory: "Function established, specific benefit not established"
+    },
+    "squalane": {
+      commonName: "Hydrogenated squalene",
+      category: "Emollient",
+      primaryFunction: "Emollient",
+      secondaryFunctions: ["Occlusive-like skin-feel support"],
+      simpleExplanation: "A lightweight emollient that helps soften the skin feel and reduce the feeling of moisture loss.",
+      formulators: "It is used for stable, spreadable oils with a less heavy skin feel.",
+      benefits: "It supports soft, smooth skin-feel in moisturising formulas.",
+      limitations: "Origin and finished texture affect experience.",
+      concerns: ["Dryness", "Comfort", "Light texture preference"],
+      cautions: "Generally low-irritation but a reaction to the complete product remains possible.",
+      formulation: "Works as part of emollient blends rather than as a proof of product performance.",
+      evidenceCategory: "Function established, specific benefit not established"
+    },
+    "urea": {
+      commonName: "Hydrating and exfoliating humectant",
+      category: "Humectant",
+      primaryFunction: "Humectant and skin-conditioning agent",
+      secondaryFunctions: ["Surface exfoliation at higher concentrations"],
+      simpleExplanation: "A moisture-binding cosmetic ingredient that can support hydration and, at higher concentrations, surface smoothing.",
+      formulators: "It is chosen for hydration feel and, in some formulas, keratin-softening benefits.",
+      benefits: "It is used for dry or rough-looking skin comfort.",
+      limitations: "Concentration changes its role and result.",
+      concerns: ["Dryness", "Rough-feeling texture"],
+      cautions: "Higher concentrations may sting damaged or sensitive-feeling skin.",
+      formulation: "Concentration and product type are essential.",
+      evidenceCategory: "Supported but context-dependent"
+    },
+    "zinc pca": {
+      commonName: "Zinc salt",
+      category: "Skin-conditioning active",
+      primaryFunction: "Skin conditioning",
+      secondaryFunctions: ["Sebum appearance support"],
+      simpleExplanation: "A zinc salt used in cosmetic formulas for conditioning and oily-look management.",
+      formulators: "It is used in lightweight water-based formulas.",
+      benefits: "It is studied in cosmetic contexts for sebum and comfort appearance.",
+      limitations: "Concentration and the complete formula are not known from an ingredient list.",
+      concerns: ["Oily-looking skin", "Comfort"],
+      cautions: "Reactions are possible; this is not a medical acne treatment.",
+      formulation: "Concentration and formulation vehicle matter.",
+      evidenceCategory: "Limited evidence"
+    },
+    "tocopherol": {
+      commonName: "Vitamin E",
+      category: "Antioxidant",
+      primaryFunction: "Antioxidant",
+      secondaryFunctions: ["Emollient and skin-conditioning support"],
+      simpleExplanation: "A vitamin-E antioxidant used to support formula stability and the skin-feel of moisturising products.",
+      formulators: "It is often paired with other antioxidants and lipid-based formula components.",
+      benefits: "It is used for antioxidant protection and skin conditioning; finished-product outcomes vary.",
+      limitations: "It does not prove a clinical skin benefit or a stable formula on its own.",
+      concerns: ["Dryness", "Antioxidant interest"],
+      cautions: "Individual sensitivity to vitamin-E derivatives can occur.",
+      formulation: "Pairing and packaging can affect formula stability.",
+      evidenceCategory: "Supported but context-dependent"
+    }
+  });
+
+  const compatibilityRules = [
+    { ingredients: ["retinol", "glycolic acid"], type: "careful-introduction", confidence: "Supported but context-dependent",
+      explanation: "Retinoids and exfoliating acids can both increase dryness or irritation when used repeatedly or at high strength.",
+      guidance: "Avoid layering strong products at the same time until individual tolerance is understood." },
+    { ingredients: ["retinol", "salicylic acid"], type: "careful-introduction", confidence: "Supported but context-dependent",
+      explanation: "Both categories can make a routine feel drying or irritating when combined or overused.",
+      guidance: "Consider separate days or a lower routine load until tolerated." },
+    { ingredients: ["niacinamide", "vitamin c"], type: "formulation-dependent", confidence: "Insufficient evidence",
+      explanation: "Niacinamide and vitamin C are not automatically incompatible. Irritation and stability depend on ingredient form, pH and the finished formula.",
+      guidance: "A well-formulated product can contain both; introduce slowly if discomfort occurs." },
+    { ingredients: ["niacinamide", "ascorbic acid"], type: "formulation-dependent", confidence: "Insufficient evidence",
+      explanation: "Popular compatibility claims oversimplify these ingredients. Modern formulas and derivative forms require formulation-specific review.",
+      guidance: "Do not judge compatibility from ingredient names alone." },
+    { ingredients: ["salicylic acid", "glycolic acid"], type: "potential-irritation", confidence: "Supported but context-dependent",
+      explanation: "Several exfoliating acids used together can increase dryness or irritation even in individually acceptable formulas.",
+      guidance: "Use one exfoliating active first and introduce additional exfoliation gradually." },
+    { ingredients: ["retinol", "ceramide np"], type: "generally-complementary", confidence: "Supported but context-dependent",
+      explanation: "Barrier-support ingredients can make retinoid routines feel more comfortable, but do not prevent every side effect.",
+      guidance: "Retinoid strength and frequency still matter." },
+    { ingredients: ["retinol", "panthenol"], type: "generally-complementary", confidence: "Supported but context-dependent",
+      explanation: "Moisturising and comfort ingredients may support a retinoid routine, although they do not establish safety or suitability.",
+      guidance: "Pair with gradual retinoid introduction and monitor comfort." },
+    { ingredients: ["tocopherol", "ascorbic acid"], type: "generally-complementary", confidence: "Supported but context-dependent",
+      explanation: "Vitamin C and vitamin E are commonly paired in antioxidant formula research.",
+      guidance: "Finished-formula stability and concentration still determine performance." },
+    { ingredients: ["ceramide np", "panthenol"], type: "generally-complementary", confidence: "Supported but context-dependent",
+      explanation: "Barrier-support lipids and moisture-conditioning ingredients can work together in moisturising formulas.",
+      guidance: "Personal texture preference and the full formula remain important." },
+    { ingredients: ["azelaic acid", "retinol"], type: "careful-introduction", confidence: "Insufficient evidence",
+      explanation: "Both may be active in uneven-tone routines, but combining them can increase irritation for some people.",
+      guidance: "Introduce only after considering formula strength and tolerance." }
+  ];
+
+  function compatibilityPairKey(a, b) {
+    return [normalizeIngredientName(a), normalizeIngredientName(b)].sort().join("|");
+  }
+
+  function getIngredientCompatibility(first, second) {
+    if (!first || !second) return null;
+    const key = compatibilityPairKey(first, second);
+    const rule = compatibilityRules.find(item =>
+      item.ingredients.map(normalizeIngredientName).sort().join("|") === key);
+    if (!rule) {
+      return {
+        first: String(first), second: String(second), type: "insufficient-evidence",
+        confidence: "Insufficient evidence",
+        explanation: "No meaningful ingredient-specific interaction conclusion has been verified for this pair.",
+        guidance: "Do not infer incompatibility or guaranteed performance from co-presence alone."
+      };
+    }
+    return { first: String(first), second: String(second), type: rule.type,
+      confidence: rule.confidence, explanation: rule.explanation, guidance: rule.guidance };
+  }
+
+  function ingredientProfileFor(name) {
+    const reference = ingredientReferenceFor(name);
+    const key = normalizeIngredientName(reference.inciName || name);
+    const profile = curatedIngredientProfiles[key];
+    if (!profile) {
+      return {
+        reference, commonName: reference.name, category: "Not yet classified",
+        primaryFunction: reference.cosmeticClaims?.[0]?.function || "Primary function not yet verified",
+        secondaryFunctions: [], simpleExplanation: reference.simpleExplanation || "A plain-English explanation has not yet been curated.",
+        formulators: reference.whyFormulatorsIncludeIt || "Formulation reasons have not been verified.",
+        benefits: "No separate cosmetic benefit is verified in the current library.",
+        limitations: reference.limitations, concerns: [], cautions: "No ingredient-specific caution has been curated.",
+        formulation: "Concentration and formulation context are unknown.",
+        evidenceCategory: reference.evidenceCategory || "Insufficient evidence"
+      };
+    }
+    return { reference, ...profile };
+  }
+
+  function personalizedIngredientRelevance(preferences, profile) {
+    const source = preferences && typeof preferences === "object" ? preferences : {};
+    const freeText = String(source.freeText || "").toLocaleLowerCase();
+    const choices = Object.values(source.preferences || {}).map(value => String(value).toLocaleLowerCase()).join(" ");
+    const context = `${freeText} ${choices}`;
+    const concerns = profile?.concerns || [];
+    const matches = [];
+    if (/hydr|dry|dehydrat/.test(context) && concerns.some(concern => /dry|hydr|barrier/.test(concern.toLocaleLowerCase()))) {
+      matches.push("Your saved context mentions hydration or dryness, and this profile includes moisture or barrier relevance.");
+    }
+    if (/uneven|pigment|dark spot|tone|dull/.test(context) &&
+        concerns.some(concern => /tone|uneven|texture|pigment/.test(concern.toLocaleLowerCase()))) {
+      matches.push("Your saved context mentions uneven-looking tone or texture, and this profile includes a relevant cosmetic-context area.");
+    }
+    if (/sensitive|sensitivity|fragrance|irritat/.test(context)) {
+      matches.push("Your saved context mentions sensitivity or fragrance. Review the profile cautions before treating the ingredient as suitable.");
+    }
+    if (/barrier|ceramide|comfort/.test(context) &&
+        concerns.some(concern => /barrier|dry|comfort/.test(concern.toLocaleLowerCase()))) {
+      matches.push("Your saved context mentions barrier comfort, and this profile includes barrier or moisture relevance.");
+    }
+    if (/exfoliat|acid|texture/.test(context) &&
+        concerns.some(concern => /texture|exfoliat|acid/.test(concern.toLocaleLowerCase()))) {
+      matches.push("Your saved context mentions exfoliation or texture, and this profile includes a relevant cosmetic role.");
+    }
+    return {
+      matches,
+      genericFallback: matches.length === 0,
+      disclaimer: "This is contextual information from saved preferences, not a diagnosis, allergy assessment or individual recommendation."
+    };
+  }
+
+  function formulaIntelligenceFor(dna) {
+    if (!dna || !Array.isArray(dna.segments)) return null;
+    const groups = new Map();
+    const resolved = [];
+    for (const segment of dna.segments) {
+      if (!["matched_canonical", "matched_alias"].includes(segment.matchingStatus) || !segment.matchedCanonicalName) continue;
+      const reference = ingredientReferenceFor(segment.matchedCanonicalName);
+      const categories = ingredientCategoriesFor(reference);
+      resolved.push(segment.matchedCanonicalName);
+      for (const category of categories) {
+        if (!groups.has(category)) groups.set(category, new Set());
+        groups.get(category).add(segment.matchedCanonicalName);
+      }
+    }
+    const groupList = [...groups.entries()].map(([category, names]) => ({
+      category,
+      ingredients: [...names]
+    })).sort((a, b) => a.category.localeCompare(b.category));
+    const categoryNames = groupList.map(group => group.category);
+    const activeCategories = ["Exfoliating acids", "Retinoids", "Brightening", "Antioxidants"];
+    const activeIngredients = [...new Set(resolved.filter(name =>
+      activeCategories.some(category =>
+        (groupList.find(group => group.category === category)?.ingredients || []).includes(name)
+      )
+    ))];
+    const fragranceIngredients = groupList.find(group => group.category === "Fragrance")?.ingredients || [];
+    const preservationIngredients = groupList.find(group => group.category === "Preservatives")?.ingredients || [];
+    const uvIngredients = groupList.find(group => group.category === "UV filters")?.ingredients || [];
+    const barrierIngredients = groupList.find(group => group.category === "Barrier support")?.ingredients || [];
+    const soothingIngredients = groupList.find(group => group.category === "Soothing")?.ingredients || [];
+    const cleansingIngredients = groupList.find(group => group.category === "Cleansing agents")?.ingredients || [];
+    const emollientIngredients = groupList.find(group => group.category === "Moisturising")?.ingredients || [];
+    return {
+      resolvedIdentities: [...new Set(resolved)],
+      unresolvedCount: dna.segments.filter(segment => segment.displayValue &&
+        !["matched_canonical", "matched_alias"].includes(segment.matchingStatus)).length,
+      groups: groupList,
+      activeIngredients,
+      fragranceIngredients,
+      preservationIngredients,
+      uvIngredients,
+      barrierIngredients,
+      soothingIngredients,
+      cleansingIngredients,
+      emollientIngredients,
+      formulationOverview: groupList.length
+        ? `This recorded list may include ${groupList.map(group => group.category.toLocaleLowerCase()).join(", ")} roles.`
+        : "No functional role can be established from the currently resolved identities.",
+      inferenceStatus: "formulation-inference-only",
+      concentrationUnknown: true,
+      productPerformanceUnknown: true
+    };
+  }
+
   function deriveFormulaDNA(product) {
     if (!product || typeof product !== "object" || Array.isArray(product)) {
       throw new TypeError("Formula DNA requires a saved product object.");
@@ -1082,7 +1691,7 @@ import {
             : { status: "none", duplicateOf: null }
       };
     });
-    return {
+    const derived = {
       methodVersion: formulaDNAMethodVersion,
       referenceDataVersion: formulaDNAReferenceVersion,
       ingredientTextRecorded: typeof product.ingredients === "string",
@@ -1092,6 +1701,10 @@ import {
       provenance: JSON.parse(JSON.stringify(provenance)),
       captureApplicability,
       segments
+    };
+    return {
+      ...derived,
+      intelligence: formulaIntelligenceFor(derived)
     };
   }
 
@@ -1196,25 +1809,73 @@ import {
   function searchIngredientKnowledge(query) {
     const searchTerm = normalizeIngredientName(query);
     if (!searchTerm) return [];
-    const references = [
-      ...ingredientKnowledge.values(),
-      ...[...structuredIngredientReferences.entries()]
-        .filter(([key]) => !ingredientKnowledge.has(key))
-        .map(([, reference]) => reference)
-    ];
     const identity = matchIngredientName(query);
-    if (["matched_canonical", "matched_alias"].includes(identity.status)) {
-      const canonicalKey = normalizeIngredientName(identity.matchedCanonicalName);
-      const exactReference = references.find(reference =>
-        normalizeIngredientName(reference.inciName) === canonicalKey);
-      return exactReference ? [exactReference] : [];
+    if (["ambiguous", "reference_unverified", "malformed"].includes(identity.status)) return [];
+    const referenceMap = new Map();
+    for (const reference of ingredientKnowledge.values()) {
+      referenceMap.set(normalizeIngredientName(reference.inciName), reference);
     }
-    if (identity.status !== "unmatched") return [];
+    for (const [key, reference] of structuredIngredientReferences) {
+      if (!referenceMap.has(key)) referenceMap.set(key, reference);
+    }
 
-    return references
-      .filter(reference => [reference.inciName, ...reference.synonyms]
-        .some(name => normalizeIngredientName(name).includes(searchTerm)))
-      .sort((a, b) => normalizeIngredientName(a.inciName).localeCompare(normalizeIngredientName(b.inciName)));
+    function levenshtein(a, b) {
+      if (!a || !b) return Math.max(a.length, b.length);
+      const previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+      for (let i = 1; i <= a.length; i++) {
+        const current = [i];
+        for (let j = 1; j <= b.length; j++) {
+          current[j] = Math.min(
+            current[j - 1] + 1,
+            previous[j] + 1,
+            previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+          );
+        }
+        for (let j = 0; j < previous.length; j++) previous[j] = current[j];
+      }
+      return previous[b.length];
+    }
+
+    const ranked = [];
+    for (const reference of referenceMap.values()) {
+      const canonical = normalizeIngredientName(reference.inciName);
+      const aliases = (reference.synonyms || []).map(normalizeIngredientName).filter(Boolean);
+      if (canonical === searchTerm) {
+        ranked.push({ reference, rank: 0, match: "Exact INCI name" });
+        continue;
+      }
+      if (aliases.includes(searchTerm)) {
+        ranked.push({ reference, rank: 1, match: "Recognised alternative name" });
+        continue;
+      }
+      if (canonical.startsWith(searchTerm) || aliases.some(alias => alias.startsWith(searchTerm))) {
+        ranked.push({ reference, rank: 2, match: "Name prefix" });
+        continue;
+      }
+      const names = [canonical, ...aliases];
+      if (names.some(name => name.includes(searchTerm))) {
+        ranked.push({ reference, rank: 3, match: "Partial name match" });
+        continue;
+      }
+      if (searchTerm.length >= 4) {
+        const shortestDistance = Math.min(...names.map(name => {
+          if (name.length < searchTerm.length - 2 || name.length > searchTerm.length + 3) {
+            return 99;
+          }
+          return levenshtein(searchTerm, name);
+        }));
+        const maxDistance = searchTerm.length >= 8 ? 2 : 1;
+        if (shortestDistance <= maxDistance) {
+          ranked.push({ reference, rank: 4, match: "Close spelling match" });
+        }
+      }
+    }
+
+    return ranked
+      .sort((a, b) =>
+        a.rank - b.rank ||
+        normalizeIngredientName(a.reference.inciName).localeCompare(normalizeIngredientName(b.reference.inciName)))
+      .map(item => item.reference);
   }
 
   function relatedIngredientsFor(name) {
@@ -1406,11 +2067,17 @@ import {
     ingredientLibraryData,
     ingredientKnowledge,
     ingredientReferenceFor,
+    ingredientProfileFor,
+    curatedIngredientProfiles,
+    getIngredientCompatibility,
+    personalizedIngredientRelevance,
+    ingredientCategoriesFor,
     ingredientsInProduct,
     matchIngredientName,
     normalizeIngredientMatchName,
     parseIngredientsLossAware,
     relatedIngredientsFor,
-    searchIngredientKnowledge
+    searchIngredientKnowledge,
+    formulaIntelligenceFor
   };
 })(typeof window === "undefined" ? globalThis : window);

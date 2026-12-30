@@ -13,6 +13,11 @@
 .formula-dna-header h2 { margin: 8px 0; color: #382920; font: 30px/1.15 Georgia, serif; }
 .formula-dna-header > p:last-child { margin: 0; color: #65594d; }
 .formula-dna-body { padding: clamp(20px, 5vw, 32px); }
+.formula-dna-intelligence { margin: 0 0 22px; padding: 14px 16px; border: 1px solid #e8dece; background: #f9f6f0; }
+.formula-dna-intelligence ul { display: grid; gap: 8px; margin: 10px 0; padding: 0; list-style: none; }
+.formula-dna-intelligence li { display: grid; grid-template-columns: minmax(130px, .35fr) minmax(0, 1fr); gap: 10px; color: #65594d; font-size: 12px; }
+.formula-dna-intelligence li strong { color: #382920; }
+.formula-dna-intelligence p { margin: 7px 0; color: #65594d; font-size: 12px; line-height: 1.55; }
 .formula-dna h3 { margin: 0 0 12px; color: #382920; font: 20px/1.3 Georgia, serif; }
 .formula-dna-strand { position: relative; display: grid; gap: 10px; margin: 0 0 22px; padding: 0; list-style: none; }
 .formula-dna-strand::before { position: absolute; top: 16px; bottom: 16px; left: 15px; width: 1px; background: #cbb79c; content: ""; }
@@ -30,3 +35,6 @@
 .formula-dna pre { max-width: 100%; margin: 8px 0; font: 12px/1.6 monospace; }
 .formula-dna-provenance p { margin: 7px 0; color: #65594d; font-size: 12px; }
 .formula-dna-versions { margin: 20px 0 0; }
+@media (max-width: 600px) {
+  .formula-dna-intelligence li { grid-template-columns: 1fr; gap: 2px; }
+}

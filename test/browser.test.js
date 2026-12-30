@@ -425,6 +425,94 @@ test("Routines create, edit, reorder, remove products and persist", async () => 
   }
 });
 
+test("Ingredient Library supports role filtering, search feedback and preference context", async () => {
+  const { context, page } = await newPage();
+  await seedSavedData(page, [
+    { id: "glycerin-profile", name: "Hydrating Cream", brand: "Example", category: "Skincare",
+      ingredients: "Aqua, Glycerin", ingredientStatus: "verified", ingredientSource: "Packaging" }
+  ], "I prefer hydration and fragrance-free products.", []);
+  await page.reload();
+  await page.getByRole("button", { name: "Ingredients", exact: true }).click();
+  await page.locator("#ingredient-search").fill("Niacinamide");
+  await page.waitForTimeout(180);
+  const niacinamideCard = page.locator("#ingredient-search-results .ingredient-search-result").first();
+  assert.match(await niacinamideCard.textContent(), /Niacinamide|Primary role|Brightening|Evidence/i);
+  await page.locator("#ingredient-search").fill("");
+  await page.waitForTimeout(180);
+  await page.locator("#ingredient-category-filter").selectOption({ label: "Hydrating" });
+  await page.locator("#ingredient-search-results").waitFor({ state: "visible" });
+  assert.match(await page.locator("#ingredient-search-results").textContent(), /Hydrating|Glycerin|Hyaluronic/i);
+
+  await page.locator("#ingredient-search").fill("Glycerin");
+  await page.waitForTimeout(180);
+  assert.match(await page.locator("#ingredient-search-results").textContent(), /1 ingredient.*matching|Glycerin|Hydrating/i);
+  await page.locator("#ingredient-search-results .ingredient-search-result").filter({ hasText: "Glycerin" }).click();
+  await page.locator("#ingredient-dialog").waitFor({ state: "visible" });
+  assert.match(await page.locator("#ingredient-dialog-content").textContent(), /saved preference context|hydration|not a diagnosis|No ingredient-specific/i);
+  await context.close();
+});
+
+test("ingredient detail exposes beginner profile, compatibility and formulation cautions", async () => {
+  const { context, page } = await newPage();
+  await seedSavedData(page, [
+    { id: "retinol-profile", name: "Retinol Cream", brand: "Example", category: "Skincare",
+      ingredients: "Aqua, Retinol, Ceramide NP", ingredientStatus: "verified", ingredientSource: "Packaging" }
+  ], "I am interested in hydration and barrier comfort.", []);
+  await page.reload();
+  await page.getByRole("button", { name: "Ingredients", exact: true }).click();
+  await page.locator("#ingredient-search").fill("Retinol");
+  await page.waitForTimeout(180);
+  await page.locator("#ingredient-search-results .ingredient-search-result").first().click();
+  await page.locator("#ingredient-dialog").waitFor({ state: "visible" });
+  const content = await page.locator("#ingredient-dialog-content").textContent();
+  assert.match(content, /In simple terms/i);
+  assert.match(content, /Primary role/i);
+  assert.match(content, /Why formulators use it/i);
+  assert.match(content, /What to know/i);
+  assert.match(content, /Ingredient combinations/i);
+  assert.match(content, /careful introduction|generally complementary/i);
+  assert.match(content, /Concentration|delivery system|formulation/i);
+  assert.match(content, /diagnosis|allergy|individual recommendation|no recorded preference/i);
+  await context.close();
+});
+
+test("Ingredient search remains relevant and fits a narrow iPhone viewport", async () => {
+  const { context, page } = await newPage();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Ingredients", exact: true }).click();
+
+  await page.locator("#ingredient-search").fill("Nia");
+  await page.waitForTimeout(180);
+  const cards = page.locator("#ingredient-search-results .ingredient-search-result");
+  assert.ok(await cards.count() > 0);
+  assert.match(await cards.first().textContent(), /Niacinamide/);
+
+  await page.locator("#ingredient-search").fill("not-a-real-ingredient-xyz");
+  await page.waitForTimeout(180);
+  assert.match(await page.locator("#ingredient-search-results").textContent(), /No verified library match|insufficient verified information/i);
+
+  await page.locator("#ingredient-search").fill("");
+  await page.waitForTimeout(180);
+  assert.match(await page.locator("#ingredient-search-results").textContent(), /Search or choose a role/i);
+
+  await page.locator("#ingredient-category-filter").selectOption({ label: "Hydrating" });
+  await page.locator("#ingredient-search").fill("Nia");
+  await page.waitForTimeout(180);
+  assert.match(await page.locator("#ingredient-search-results").textContent(), /No curated ingredients|No verified library match|Niacinamide/i);
+
+  await page.locator("#ingredient-category-filter").selectOption({ label: "All roles" });
+  await page.locator("#ingredient-search").fill("Glycerol");
+  await page.waitForTimeout(180);
+  const card = page.locator("#ingredient-search-results .ingredient-search-result").first();
+  assert.match(await card.textContent(), /Glycerin|Recognised alternative name|Primary role|Open full explanation/i);
+  const box = await card.boundingBox();
+  assert.ok(box && box.x >= 0 && box.x + box.width <= 390);
+  const horizontalOverflow = await page.evaluate(() =>
+    document.documentElement.scrollWidth > document.documentElement.clientWidth);
+  assert.equal(horizontalOverflow, false);
+  await context.close();
+});
+
 test("Beauty Assistant provides suggested local context answers and safe navigation", async () => {
   const { context, page } = await newPage();
   try {

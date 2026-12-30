@@ -63,6 +63,26 @@ The migration passed isolated PostgreSQL 17.12 application and SQL regression te
 
 The migration RPC functions for local-data migration are not enabled for browser users.
 
+## Ingredient Intelligence
+
+The Ingredient Library supports exact INCI names, recognised aliases, role/category browsing and information-limited profiles for unmatched names.
+
+Formula DNA is a local parsing and identity view. It identifies resolved, ambiguous and unresolved recorded segments, and derives only functional groups supported by the current curated reference. It does not infer concentrations, formulation percentages or finished-product performance.
+
+Ingredient profiles separate:
+
+- identity,
+- cosmetic functions,
+- research-backed claims,
+- safety assessments,
+- limitations,
+- source quality,
+- and unverified or unknown areas.
+
+Saved Beauty Profile preferences may add contextual relevance to an ingredient profile. They are not diagnoses or individual suitability conclusions.
+
+Sprint K adds 33 structured curated ingredient profiles, plain-English role explanations, compatibility classifications and formulation-cautious Formula DNA summaries. Compatibility distinguishes generally complementary combinations, careful introduction, potential irritation, formulation dependency and insufficient evidence.
+
 ## Dependencies
 
 Runtime dependencies include:
