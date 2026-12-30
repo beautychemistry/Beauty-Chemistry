@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formula DNA | Development Preview</title>
+  <link rel="stylesheet" href="./formula-dna.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5efe6; color: #382920; font: 15px/1.6 Arial, sans-serif; }
+    main { width: min(100%, 800px); margin: 0 auto; padding: 48px max(20px, env(safe-area-inset-right)) 64px max(20px, env(safe-area-inset-left)); }
+    .preview-header { margin-bottom: 28px; }
+    .preview-label { color: #75654f; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+    h1 { margin: 8px 0; font: clamp(36px, 8vw, 52px)/1.1 Georgia, serif; }
+    .preview-header p { max-width: 62ch; color: #65594d; }
+    .preview-note { padding: 16px 18px; border-left: 3px solid #bba284; background: #eee3d5; }
+    @media (max-width: 430px) { main { padding-top: 30px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="preview-header">
+      <span class="preview-label">Beauty Chemistry · Development preview</span>
+      <h1>Formula DNA</h1>
+      <p class="preview-note"><strong>Illustrative example only.</strong> This invented, incomplete list and its simulated capture information do not describe a real product and have not been verified. “Unknown” and “???” are placeholders for unclear entries.</p>
+      <p>Explore how recorded entries, uncertain boundaries, duplicates and provenance appear together. Nothing on this page is saved.</p>
+    </header>
+    <div id="preview"><p>Loading the illustrative fingerprint…</p></div>
+    <noscript>JavaScript is required to display the Formula DNA preview.</noscript>
+  </main>
+  <script src="./ingredient-connections.js"></script>
+  <script src="./formula-dna.js"></script>
+  <script>
+    const illustrativeText = "Aqua, Unknown; Water; Aqua; Glycerin; Glycerol; ???";
+    const illustrativeProduct = {
+      ingredients: illustrativeText,
+      ingredientStatus: "incomplete",
+      ingredientCapture: {
+        extractionMethod: "ai_vision",
+        originalExtractedText: illustrativeText,
+        correctedText: illustrativeText,
+        userConfirmed: false,
+        userCorrected: false,
+        extractionStatus: "partial",
+        uncertaintyNotes: ["Illustrative capture: part of the list is unavailable."],
+        unreadableSections: ["End of list"]
+      }
+    };
+    const fingerprint = BeautyChemistryIngredients.deriveFormulaDNA(illustrativeProduct);
+    document.getElementById("preview").innerHTML = BeautyChemistryFormulaDNAView.renderFormulaDNA(fingerprint);
+  </script>
+</body>
+</html>

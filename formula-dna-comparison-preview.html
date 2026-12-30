@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formula DNA Comparison | Development Preview</title>
+  <link rel="stylesheet" href="./formula-dna.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5efe6; color: #382920; font: 15px/1.6 Arial, sans-serif; }
+    main { width: min(100%, 1120px); margin: auto; padding: 48px max(20px, env(safe-area-inset-right)) 64px max(20px, env(safe-area-inset-left)); }
+    h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; line-height: 1.2; }
+    h1 { margin: 8px 0 16px; font-size: clamp(36px, 8vw, 54px); }
+    h2 { margin: 0 0 14px; font-size: 26px; }
+    h3 { margin: 0 0 12px; font-size: 20px; }
+    p { margin: 0 0 12px; }
+    .eyebrow { color: #75654f; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+    .intro { max-width: 72ch; margin-bottom: 30px; }
+    .notice { margin: 18px 0; padding: 16px 18px; border-left: 3px solid #bba284; background: #eee3d5; }
+    .card { min-width: 0; padding: clamp(20px, 4vw, 30px); border: 1px solid #e6d9c8; background: #fffdfa; overflow-wrap: anywhere; }
+    .summary { background: linear-gradient(130deg, #f3e8da, #fffdfa 78%); }
+    .muted, .entry-detail { color: #65594d; }
+    .similarity { margin: 14px 0; font: 38px/1.1 Georgia, serif; }
+    .similarity-label { display: block; margin-bottom: 5px; font: 600 12px/1.4 Arial, sans-serif; }
+    .grid { display: grid; gap: 16px; margin-top: 16px; }
+    .identity-list, .entry-list { margin: 0; padding-left: 20px; }
+    li { margin: 0 0 9px; }
+    .entry-detail { display: block; font-size: 12px; }
+    .coverage { margin: 0; }
+    .coverage div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid #eee6dc; }
+    .coverage dt { color: #65594d; }
+    .coverage dd { margin: 0; font-weight: bold; }
+    .card > h3 { margin-top: 20px; }
+    .formula-dna { margin-top: 16px; }
+    .input-grid { margin: 0 0 18px; }
+    .input-field { min-width: 0; }
+    label { display: block; margin-bottom: 8px; color: #382920; font-weight: 600; }
+    input, textarea { display: block; width: 100%; padding: 12px; border: 1px solid #cbb79c; border-radius: 2px; background: #fffdfa; color: #382920; font: 16px/1.5 Arial, sans-serif; }
+    input { min-height: 48px; margin-bottom: 16px; }
+    textarea { min-height: 132px; resize: vertical; }
+    input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid #8d7457; outline-offset: 3px; }
+    button { min-height: 48px; padding: 12px 24px; border: 1px solid #382920; border-radius: 2px; background: #382920; color: #fffdfa; cursor: pointer; font: 600 15px/1.4 Arial, sans-serif; }
+    button:hover { background: #574938; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .secondary { background: #fffdfa; color: #382920; }
+    .secondary:hover { background: #eee3d5; }
+    .comparison-status { min-height: 1.6em; margin: 12px 0 0; color: #574938; }
+    .matrix-card { margin-top: 16px; }
+    .matrix { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .matrix th, .matrix td { padding: 10px; border-bottom: 1px solid #e8dece; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    .matrix th { color: #574938; }
+    .matrix-product-label { display: none; }
+    @media (max-width: 759px) {
+      .matrix, .matrix tbody, .matrix tr, .matrix th, .matrix td { display: block; }
+      .matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .matrix tr { margin-bottom: 12px; border: 1px solid #e8dece; }
+      .matrix tbody th { background: #faf7f1; }
+      .matrix td { border-bottom: 0; padding: 6px 10px; }
+      .matrix-product-label { display: block; color: #65594d; font-size: 12px; }
+    }
+    @media (min-width: 760px) {
+      .identities { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 430px) { main { padding-top: 30px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <span class="eyebrow">Beauty Chemistry · Development preview</span>
+      <h1>Formula DNA comparison</h1>
+      <p class="notice"><strong>Development preview.</strong> The prefilled products are invented examples, not real products. “Unknown” and “???” are placeholders for unclear entries. User-entered information is unverified and is not saved or sent to an API.</p>
+      <p class="muted">Similarity compares only unique resolved recorded ingredient names, not overall formula similarity, concentrations, performance, safety or suitability. Ingredient order does not establish concentration or effectiveness.</p>
+    </header>
+    <form id="comparison-form" class="card" autocomplete="off">
+      <h2>Compare recorded ingredient lists</h2>
+      <p id="input-help" class="muted">Paste ingredient-list text as recorded. Product names and lists are user-provided, not independently verified. Source and completeness are not assessed; empty and unclear entries are retained.</p>
+      <div class="grid columns input-grid">
+        <div class="input-field">
+          <label for="product-a-name">Product A name</label>
+          <input id="product-a-name" name="productAName" type="text" value="Illustrative Product A">
+          <label for="formula-a">Formula A ingredient list</label>
+          <textarea id="formula-a" name="formulaA" aria-describedby="input-help" spellcheck="false">Aqua, Unknown; Water; Aqua; Glycerin; Glycerol; Niacinamide; ???</textarea>
+        </div>
+        <div class="input-field">
+          <label for="product-b-name">Product B name</label>
+          <input id="product-b-name" name="productBName" type="text" value="Illustrative Product B">
+          <label for="formula-b">Formula B ingredient list</label>
+          <textarea id="formula-b" name="formulaB" aria-describedby="input-help" spellcheck="false">Water; Glycerin; Retinol; Unknown Extract; ???</textarea>
+        </div>
+        <div id="third-product" class="input-field" hidden>
+          <label for="product-c-name">Product C name</label>
+          <input id="product-c-name" name="productCName" type="text" value="">
+          <label for="formula-c">Formula C ingredient list</label>
+          <textarea id="formula-c" name="formulaC" aria-describedby="input-help" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit">Compare formulas</button>
+        <button id="add-third" class="secondary" type="button" aria-controls="third-product" aria-expanded="false">Add third product</button>
+        <button id="remove-third" class="secondary" type="button" aria-controls="third-product" hidden>Remove third product</button>
+        <button id="load-examples" class="secondary" type="button">Load illustrative examples</button>
+      </div>
+      <p id="comparison-status" class="comparison-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </form>
+    <div id="comparison"><p>Loading the illustrative comparison…</p></div>
+    <noscript>JavaScript is required to display the comparison preview.</noscript>
+  </main>
+  <script src="./ingredient-connections.js"></script>
+  <script src="./formula-dna.js"></script>
+  <script>
+    const { deriveFormulaDNA, compareFormulaDNAGroup } = BeautyChemistryIngredients;
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, character =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+    const entryNumbers = indices => indices.map(index => index + 1).join(", ");
+    const identityList = (items, shared, nameA, nameB) => items.length
+      ? `<ul class="identity-list">${items.map(item => `<li><strong>${escapeHTML(item.canonicalName)}</strong><span class="entry-detail">${shared
+        ? `Product A (${escapeHTML(nameA)}): entries ${entryNumbers(item.formulaAIndices)} · Product B (${escapeHTML(nameB)}): entries ${entryNumbers(item.formulaBIndices)}`
+        : `Recorded entries: ${entryNumbers(item.segmentIndices)}`}</span></li>`).join("")}</ul>`
+      : "<p>None among resolved identities.</p>";
+    const entryList = entries => entries.length
+      ? `<ul class="entry-list">${entries.map(entry => `<li>Entry ${entry.index + 1}: ${escapeHTML(entry.displayValue || "(empty entry)")}</li>`).join("")}</ul>`
+      : "<p>None recorded.</p>";
+    const coverage = formula => `<dl class="coverage">
+      <div><dt>Recorded entries</dt><dd>${formula.coverage.totalEntries}</dd></div>
+      <div><dt>Resolved occurrences</dt><dd>${formula.coverage.resolvedOccurrences}</dd></div>
+      <div><dt>Unique resolved identities</dt><dd>${formula.coverage.uniqueResolvedIdentities}</dd></div>
+      <div><dt>Unresolved entries</dt><dd>${formula.coverage.unresolvedEntries}</dd></div>
+      <div><dt>Ambiguous entries</dt><dd>${formula.coverage.ambiguousEntries}</dd></div>
+    </dl>`;
+    const formulaDetails = (label, formula) => `<section class="card">
+      <h2>${escapeHTML(label)} · Recorded list</h2>
+      <p class="muted">List provided in this preview; unverified. Source not recorded and completeness not assessed.</p>
+      ${coverage(formula)}
+      <h3>Unresolved entries</h3>${entryList(formula.unresolvedEntries)}
+      <h3>Ambiguous entries</h3>${entryList(formula.ambiguousEntries)}
+      <p class="muted">Duplicates remain in recorded order below; repeated resolved occurrences count once toward similarity.</p>
+      ${BeautyChemistryFormulaDNAView.renderFormulaDNA(formula.fingerprint)}
+    </section>`;
+    const matrixMarkup = (rows, names) => `<section class="card matrix-card">
+      <h2>Resolved identity matrix</h2>
+      <p class="muted">“Resolved” means the recorded name was resolved in that list. “Not resolved” does not prove absence: entries may be unknown, ambiguous or missing.</p>
+      ${rows.length ? `<table class="matrix">
+        <thead><tr><th scope="col">Ingredient identity</th>${names.map((name, index) =>
+          `<th scope="col">Product ${"ABC"[index]}: ${escapeHTML(name)}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(row => `<tr><th scope="row">${escapeHTML(row.canonicalName)}</th>${row.segmentIndicesByProduct.map((indices, index) =>
+          `<td><span class="matrix-product-label">Product ${"ABC"[index]}: ${escapeHTML(names[index])}</span><strong>${indices ? "Resolved" : "Not resolved"}</strong>${indices ? `<span class="entry-detail">Entries ${entryNumbers(indices)}</span>` : ""}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table>` : "<p>No resolved identities to compare.</p>"}
+    </section>`;
+    const form = document.getElementById("comparison-form");
+    const productAName = document.getElementById("product-a-name");
+    const productBName = document.getElementById("product-b-name");
+    const productCName = document.getElementById("product-c-name");
+    const formulaAInput = document.getElementById("formula-a");
+    const formulaBInput = document.getElementById("formula-b");
+    const formulaCInput = document.getElementById("formula-c");
+    const thirdProduct = document.getElementById("third-product");
+    const addThird = document.getElementById("add-third");
+    const removeThird = document.getElementById("remove-third");
+    const loadExamples = document.getElementById("load-examples");
+    const result = document.getElementById("comparison");
+    const status = document.getElementById("comparison-status");
+    let showingExamples = [productAName, productBName, formulaAInput, formulaBInput]
+      .every(input => input.value === input.defaultValue);
+
+    function updateComparison(examplesLoaded = false) {
+      try {
+        const nameA = productAName.value.trim() || "Name not provided";
+        const nameB = productBName.value.trim() || "Name not provided";
+        const names = [nameA, nameB];
+        const lists = [formulaAInput.value, formulaBInput.value];
+        if (!thirdProduct.hidden) {
+          names.push(productCName.value.trim() || "Name not provided");
+          lists.push(formulaCInput.value);
+        }
+        const group = compareFormulaDNAGroup(lists.map(ingredients => deriveFormulaDNA({ ingredients })));
+        const comparison = group.comparisonAB;
+        const similarity = comparison.similarity;
+        result.innerHTML = `
+      <section class="card summary">
+        <h2>Comparison summary</h2>
+        <p>${names.map((name, index) => `<strong>Product ${"ABC"[index]}:</strong> ${escapeHTML(name)}`).join(" · ")}</p>
+        <p class="muted">${showingExamples ? "Illustrative examples; invented and unverified." : "Based on user-entered information; not independently verified."}</p>
+        ${names.length === 3 ? "<p>No overall three-product similarity is calculated.</p>"
+          : similarity ? `<p class="similarity"><span class="similarity-label">${escapeHTML(similarity.label)}</span>${Number(similarity.percentage.toFixed(2))}%</p>
+          <p>${similarity.sharedUniqueIdentities} shared unique identities of ${similarity.unionUniqueIdentities} unique resolved identities across both lists.</p>
+          <p class="muted">${escapeHTML(similarity.limitation)}</p>` : "<p>Similarity is unavailable: both lists need at least one resolved identity.</p>"}
+        <p class="muted">${escapeHTML(comparison.limitation)}</p>
+      </section>
+      ${matrixMarkup(group.matrix, names)}
+      ${names.length === 2 ? `<div class="grid identities">
+        <section class="card"><h2>Shared resolved identities</h2>${identityList(comparison.shared, true, nameA, nameB)}</section>
+        <section class="card"><h2>Only in Product A: ${escapeHTML(nameA)}</h2>${identityList(comparison.onlyInA, false)}</section>
+        <section class="card"><h2>Only in Product B: ${escapeHTML(nameB)}</h2>${identityList(comparison.onlyInB, false)}</section>
+      </div>` : ""}
+      <div class="grid columns">
+        ${group.products.map((product, index) => formulaDetails(`Product ${"ABC"[index]}: ${names[index]}`, product)).join("")}
+      </div>`;
+        const announcement = names.length === 3
+          ? "Comparison updated for three products. The matrix contains only resolved recorded ingredient names."
+          : similarity
+          ? `Comparison updated. ${similarity.label}: ${Number(similarity.percentage.toFixed(2))}%.`
+          : "Comparison updated. Similarity is unavailable because at least one list has no resolved identities.";
+        status.textContent = examplesLoaded ? `Illustrative examples loaded. ${announcement}` : announcement;
+      } catch (error) {
+        console.error("Formula DNA comparison failed:", error);
+        result.innerHTML = "";
+        status.textContent = "Comparison could not be completed. Please check the entered lists and try again.";
+      }
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      updateComparison();
+    });
+    const inputs = [productAName, productBName, productCName, formulaAInput, formulaBInput, formulaCInput];
+    for (const input of inputs) {
+      input.addEventListener("input", () => {
+        showingExamples = false;
+        status.textContent = "Inputs changed; select Compare formulas to update the results.";
+      });
+    }
+    function setThirdEnabled(enabled) {
+      thirdProduct.hidden = !enabled;
+      addThird.hidden = enabled;
+      addThird.setAttribute("aria-expanded", String(enabled));
+      removeThird.hidden = !enabled;
+    }
+    addThird.addEventListener("click", () => {
+      setThirdEnabled(true);
+      showingExamples = false;
+      updateComparison();
+      productCName.focus();
+    });
+    removeThird.addEventListener("click", () => {
+      setThirdEnabled(false);
+      updateComparison();
+      addThird.focus();
+    });
+    loadExamples.addEventListener("click", () => {
+      for (const input of inputs) input.value = input.defaultValue;
+      setThirdEnabled(false);
+      showingExamples = true;
+      updateComparison(true);
+    });
+    updateComparison();
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+.formula-dna {
+  box-sizing: border-box;
+  min-width: 0;
+  color: #382920;
+  border: 1px solid #e6d9c8;
+  background: #fffdfa;
+  overflow-wrap: anywhere;
+  font: 14px/1.6 Arial, sans-serif;
+}
+.formula-dna *, .formula-dna *::before, .formula-dna *::after { box-sizing: border-box; }
+.formula-dna-header { padding: clamp(20px, 5vw, 32px); background: linear-gradient(130deg, #f3e8da, #fffdfa 78%); }
+.formula-dna-eyebrow { margin: 0; color: #75654f; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+.formula-dna-header h2 { margin: 8px 0; color: #382920; font: 30px/1.15 Georgia, serif; }
+.formula-dna-header > p:last-child { margin: 0; color: #65594d; }
+.formula-dna-body { padding: clamp(20px, 5vw, 32px); }
+.formula-dna h3 { margin: 0 0 12px; color: #382920; font: 20px/1.3 Georgia, serif; }
+.formula-dna-strand { position: relative; display: grid; gap: 10px; margin: 0 0 22px; padding: 0; list-style: none; }
+.formula-dna-strand::before { position: absolute; top: 16px; bottom: 16px; left: 15px; width: 1px; background: #cbb79c; content: ""; }
+.formula-dna-entry { position: relative; display: grid; grid-template-columns: 31px minmax(0, 1fr); gap: 12px; align-items: start; }
+.formula-dna-mark { z-index: 1; width: 31px; height: 31px; border: 5px solid #f7f1e8; border-radius: 50%; background: #8d7457; }
+.formula-dna-entry.is-ambiguous .formula-dna-mark { border: 2px dashed #987d61; background: #f7f1e8; }
+.formula-dna-entry.is-unresolved .formula-dna-mark { border: 2px solid #a48f78; background: #fffdfa; }
+.formula-dna-entry-content { display: grid; min-width: 0; gap: 3px; padding: 10px 12px; border: 1px solid #eae1d5; background: #faf7f1; }
+.formula-dna-entry-status, .formula-dna-versions { color: #75654f; font-size: 11px; }
+.formula-dna-entry-name { color: #382920; }
+.formula-dna-entry-raw, .formula-dna-duplicate { color: #65594d; font-size: 12px; }
+.formula-dna-raw, .formula-dna pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.formula-dna-original, .formula-dna-provenance { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e8dece; }
+.formula-dna summary { min-height: 44px; cursor: pointer; color: #574938; font-weight: 600; }
+.formula-dna pre { max-width: 100%; margin: 8px 0; font: 12px/1.6 monospace; }
+.formula-dna-provenance p { margin: 7px 0; color: #65594d; font-size: 12px; }
+.formula-dna-versions { margin: 20px 0 0; }

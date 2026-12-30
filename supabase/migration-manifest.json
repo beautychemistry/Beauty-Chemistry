@@ -1,0 +1,25 @@
+{
+  "format": "beauty-chemistry-supabase-migrations-v1",
+  "migrations": [
+    {
+      "file": "20261209122000_sprint_a_foundation.sql",
+      "sha256": "642c54397a319c47a05612dcd693afc11b22192679be20aa78f58f3eac2e4083"
+    },
+    {
+      "file": "20261229193000_ai_usage_quotas.sql",
+      "sha256": "6b32b165f70f804b48f216512d2d58b7028be22a0cf9df3042f92dae2ef88735"
+    },
+    {
+      "file": "20261229200000_sprint_e_database_hardening.sql",
+      "sha256": "463ab98cb314885e0099c5e86b06bfbaba4b62b665065377950313a6ceab3668"
+    },
+    {
+      "file": "20261229210000_sprint_e2_connected_experience.sql",
+      "sha256": "f471f64d585896b44dea158e12bf0be609b7eb33414a569b478b83076a4975e3"
+    },
+    {
+      "file": "20261230000000_security_request_service_binding.sql",
+      "sha256": "23c543c786c729ec1d237bd8f9a5c7e439ad9a74f6e4a224fda786215e3ab048"
+    }
+  ]
+}
