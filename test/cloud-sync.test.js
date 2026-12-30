@@ -204,7 +204,40 @@ test("Beauty Club bingo draft and quiz result records are included in migration"
   assert.equal(upserted.some(item => item.table === "club_quiz_results"), true);
 });
 
-test("conflict registry keeps cloud and local resolutions separate", () => {
+test("sync never reports synced when a shelf conflict is detected", async () => {
+  const supabase = fakeSupabase();
+  supabase.from = table => {
+    if (table === "shelf_products") {
+      return {
+        select() {
+          return {
+            eq() {
+              return {
+                maybeSingle() {
+                  return Promise.resolve({
+                    data: { id: "p1", version: 3, deleted_at: null, updated_at: "2026-12-30T00:00:00Z" },
+                    error: null
+                  });
+                }
+              };
+            }
+          };
+        },
+        upsert() { throw new Error("conflicting shelf write should not occur"); }
+      };
+    }
+    return fakeSupabase().from(table);
+  };
+  const engine = createCloudSync({ supabase, storage: new MemoryStorage(), getUser: () => ({ id: "user-a" }) });
+  const local = emptyLocal();
+  local.products = [{ id: "p1", name: "Local Cream", version: 1 }];
+  const result = await engine.sync(local, emptyClub());
+  assert.equal(result.status, "conflict");
+  assert.equal(engine.snapshotStatus().status, "conflict");
+  assert.equal(engine.listConflicts().length, 1);
+});
+
+test("conflict resolution never labels an unresolved cloud choice as synced", () => {
   const storage = new MemoryStorage();
   const engine = createCloudSync({ supabase: fakeSupabase(), storage, getUser: () => ({ id: "user-a" }) });
   engine.setAccount("user-a");
@@ -216,6 +249,7 @@ test("conflict registry keeps cloud and local resolutions separate", () => {
   assert.equal(engine.listConflicts().length, 1);
   engine.resolveConflict("routines:r1", "keep_cloud");
   assert.equal(engine.listConflicts().length, 0);
+  assert.equal(engine.snapshotStatus().status, "waiting_to_sync");
 });
 
 test("sign-out invalidates an active synchronization operation", async () => {

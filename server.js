@@ -1271,11 +1271,21 @@ export function createApp({
         status: Number.isInteger(error?.status) ? error.status : undefined,
         code: typeof error?.code === "string" ? error.code : undefined
       });
+      const timeout = error?.name === "APIConnectionTimeoutError" || error?.name === "AbortError";
       const throttled = error?.status === 429;
-      return response.status(throttled ? 429 : 502).json({
-        error: throttled
-          ? "The AI service is temporarily rate-limited. Please wait a moment and retry."
-          : "Shelf Scan could not process this photo right now. Please try again.",
+      const credits = error?.status === 402 || /insufficient|quota|billing|credit/i.test(String(error?.code || ""));
+      const invalidKey = error?.status === 401;
+      const status = timeout ? 504 : throttled ? 429 : invalidKey || credits ? 503 : 502;
+      return response.status(status).json({
+        error: timeout
+          ? "Shelf Scan timed out. Please try again."
+          : throttled
+            ? "The AI service is temporarily rate-limited. Please wait a moment and retry."
+            : invalidKey
+              ? "Shelf Scan is temporarily unavailable because the server AI configuration could not be authenticated."
+              : credits
+                ? "Shelf Scan is temporarily unavailable because provider credits or quota are not available."
+                : "Shelf Scan could not process this photo right now. Please try again.",
         retryable: true
       });
     }
@@ -1338,10 +1348,15 @@ export function createApp({
       console.error("Ingredient extraction request failed:", { name: error?.name || "Error", status: Number.isInteger(error?.status) ? error.status : undefined });
       const timeout = error?.name === "APIConnectionTimeoutError" || error?.name === "AbortError";
       const throttled = error?.status === 429;
-      return response.status(timeout ? 504 : throttled ? 429 : 502).json({
+      const credits = error?.status === 402 || /insufficient|quota|billing|credit/i.test(String(error?.code || ""));
+      const invalidKey = error?.status === 401;
+      const status = timeout ? 504 : throttled ? 429 : invalidKey || credits ? 503 : 502;
+      return response.status(status).json({
         error: timeout ? "Ingredient extraction timed out. Please try again."
           : throttled ? "The AI service is temporarily rate-limited. Please try again later."
-            : "Ingredient extraction is unavailable right now. Please try again.",
+            : invalidKey ? "Ingredient extraction is unavailable because the server AI configuration could not be authenticated."
+              : credits ? "Ingredient extraction is unavailable because provider credits or quota are not available."
+                : "Ingredient extraction is unavailable right now. Please try again.",
         retryable: true
       });
     }
@@ -1522,10 +1537,20 @@ export function createApp({
         code: typeof error?.code === "string" ? error.code : undefined
       });
       const throttled = error?.status === 429;
-      return response.status(throttled ? 429 : 502).json({
+      const timeout = error?.name === "APIConnectionTimeoutError" || error?.name === "AbortError";
+      const credits = error?.status === 402 || /insufficient|quota|billing|credit/i.test(String(error?.code || ""));
+      const invalidKey = error?.status === 401;
+      const status = timeout ? 504 : throttled ? 429 : invalidKey || credits ? 503 : 502;
+      return response.status(status).json({
         error: throttled
           ? "The AI service is temporarily rate-limited. Please wait a moment and retry."
-          : "The AI service could not answer right now. Check your connection and try again.",
+          : timeout
+            ? "The AI service timed out. Please try again."
+            : invalidKey
+              ? "The Beauty Assistant is temporarily unavailable because the server AI configuration could not be authenticated."
+              : credits
+                ? "The Beauty Assistant is temporarily unavailable because provider credits or quota are not available."
+                : "The AI service could not answer right now. Check your connection and try again.",
         retryable: true
       });
     }

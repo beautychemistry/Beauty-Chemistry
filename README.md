@@ -83,6 +83,10 @@ Saved Beauty Profile preferences may add contextual relevance to an ingredient p
 
 Sprint K adds 33 structured curated ingredient profiles, plain-English role explanations, compatibility classifications and formulation-cautious Formula DNA summaries. Compatibility distinguishes generally complementary combinations, careful introduction, potential irritation, formulation dependency and insufficient evidence.
 
+## Production readiness
+
+The forward AI request-service migration is replay-safe locally. Cloud sync conflicts preserve a non-synced status and account/sign-out invalidation is enforced. OpenAI configuration, invalid credentials, quota exhaustion and timeouts return customer-safe server responses. Live Supabase, OpenAI, payment-provider and real-device verification remain external launch gates.
+
 ## Dependencies
 
 Runtime dependencies include:

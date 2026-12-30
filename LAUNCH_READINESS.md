@@ -172,6 +172,25 @@ Automated browser tests cover the initial mobile journey, camera denial, manual 
   - `SPRINT_K_TEST_REPORT.md`
 - Automated verification: 325 Node tests passed and 19 browser tests passed locally.
 
+## Sprint L production readiness
+
+- Cloud sync conflict operations now preserve conflict status instead of falsely reporting success.
+- Keep-cloud and keep-local conflict resolution behavior is separated.
+- Account-change and sign-out invalidate active sync operations.
+- Forward AI request-service migration is replay-safe locally.
+- AI invalid-key, credit/quota, timeout and provider-throttling failures are represented by distinct customer-safe responses.
+- RevenueCat remains locally partial and externally unverified.
+- The app remains a responsive web app, not a native iOS or Android wrapper.
+- Reports:
+  - `SPRINT_L_PRODUCTION_READINESS_REPORT.md`
+  - `SPRINT_L_SECURITY_REVIEW.md`
+  - `SPRINT_L_AUTH_AND_SYNC_REPORT.md`
+  - `SPRINT_L_SUBSCRIPTION_READINESS_REPORT.md`
+  - `SPRINT_L_MOBILE_READINESS_REPORT.md`
+  - `SPRINT_L_EXTERNAL_CONFIGURATION_CHECKLIST.md`
+- Automated verification: 328 Node tests passed and 19 browser tests passed locally.
+- Live auth, sync, AI, account deletion and payment verification remain outstanding.
+
 ## Sprint G MVP release candidate
 
 - Application release version: `1.0.0-rc.1`

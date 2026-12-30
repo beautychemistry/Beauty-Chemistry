@@ -1,8 +1,15 @@
 -- Forward security fix: bind AI quota request replay to the original service.
 -- This migration does not modify historical migrations.
 
-alter function public.reserve_ai_usage(text, uuid)
-  rename to reserve_ai_usage_pre_f7;
+do $$
+begin
+  if to_regprocedure('public.reserve_ai_usage(text,uuid)') is not null
+     and to_regprocedure('public.reserve_ai_usage_pre_f7(text,uuid)') is null then
+    alter function public.reserve_ai_usage(text, uuid)
+      rename to reserve_ai_usage_pre_f7;
+  end if;
+end;
+$$;
 
 revoke execute on function public.reserve_ai_usage_pre_f7(text, uuid)
   from anon, authenticated;

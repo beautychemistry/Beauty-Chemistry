@@ -15,6 +15,8 @@ export function createCloudSync({
   let backoffMs = 900;
   let activeSync = null;
   let lastError = null;
+  let conflictCount = 0;
+  let signedOut = false;
 
   function emit(nextStatus, detail = {}) {
     status = nextStatus;
@@ -115,6 +117,7 @@ export function createCloudSync({
   }
 
   function setAccount(userId) {
+    signedOut = false;
     if (currentUserId && currentUserId !== userId) {
       clearTimer();
       status = "sign_in_required";
@@ -198,6 +201,7 @@ export function createCloudSync({
     for (const product of products) {
       const conflict = await withConflictCheck("shelf_products", product.id, product.version);
       if (conflict) {
+        conflictCount += 1;
         emit("conflict", { entityType: "shelf_products", entityId: product.id });
         continue;
       }
@@ -239,6 +243,7 @@ export function createCloudSync({
       .maybeSingle();
     if (existing.error) throw existing.error;
     if (existing.data && Number(existing.data.version || 1) > Number(profile.version || 1)) {
+      conflictCount += 1;
       emit("conflict", { entityType: "beauty_profiles" });
       return;
     }
@@ -274,6 +279,7 @@ export function createCloudSync({
       });
       if (result.error) {
         if (result.error.message === "routine_version_conflict") {
+          conflictCount += 1;
           emit("conflict", { entityType: "routines", entityId: routine.id });
           continue;
         }
@@ -332,6 +338,7 @@ export function createCloudSync({
       };
       const conflict = await withConflictCheck("beauty_diary_entries", entry.id, entry.version);
       if (conflict) {
+        conflictCount += 1;
         emit("conflict", { entityType: "beauty_diary_entries", entityId: entry.id });
         continue;
       }
@@ -482,9 +489,15 @@ export function createCloudSync({
   }
 
   async function migrate(localState, clubState) {
+    conflictCount = 0;
     validateLocalData(localState, clubState);
+    const startGeneration = accountGeneration;
     const user = await resolveUser();
+    if (startGeneration !== accountGeneration || signedOut) {
+      return { status: "cancelled", reason: "sign_in_required" };
+    }
     setAccount(user.id);
+    if (signedOut) return { status: "cancelled", reason: "sign_in_required" };
     const migrationKey = accountKey(user.id, "migration");
     const existing = readJson(migrationKey, null);
     if (existing?.status === "completed") {
@@ -521,6 +534,19 @@ export function createCloudSync({
       await pushClub(clubState);
       writeJson(migrationKey, { ...readJson(migrationKey, {}), progress: { ...readJson(migrationKey, {}).progress, club: (clubState.bingoCompletions?.length || 0) + (clubState.quizCompletions?.length || 0) + Object.keys(clubState.quizDrafts || {}).length } });
       await pushDiary(localState.diaryEntries || clubState.diaryEntries || []);
+      if (signedOut || conflictCount > 0) {
+        if (conflictCount > 0) {
+          writeJson(migrationKey, {
+            migrationId,
+            exportHash,
+            status: "conflict",
+            recordCount,
+            detectedAt: now().toISOString()
+          });
+          return { status: "conflict", recordCount, hydrated: null };
+        }
+        return { status: "cancelled", reason: "sign_in_required", hydrated: null };
+      }
       const hydrated = await hydrate();
       writeJson(migrationKey, {
         migrationId,
@@ -546,7 +572,13 @@ export function createCloudSync({
   }
 
   async function syncInternal(localState, clubState = null) {
+    conflictCount = 0;
+    if (signedOut) return { status: "cancelled", reason: "sign_in_required" };
+    const startGeneration = accountGeneration;
     const user = await resolveUser();
+    if (startGeneration !== accountGeneration || signedOut) {
+      return { status: "cancelled", reason: "account_changed" };
+    }
     setAccount(user.id);
     const operationGeneration = accountGeneration;
     const operationUserId = user.id;
@@ -568,6 +600,12 @@ export function createCloudSync({
       await pushBeautyProfile(localState);
       await pushClub(clubState);
       await pushDiary(localState.diaryEntries || clubState?.diaryEntries || []);
+      if (signedOut || operationGeneration !== accountGeneration || operationUserId !== currentUserId) {
+        return { status: "cancelled", reason: "account_changed" };
+      }
+      if (conflictCount > 0) {
+        return { status: "conflict", conflictCount };
+      }
       if (operationGeneration !== accountGeneration || operationUserId !== currentUserId) {
         return { status: "cancelled", reason: "account_changed" };
       }
@@ -599,6 +637,10 @@ export function createCloudSync({
 
   function schedule(localState, clubState) {
     clearTimer();
+    if (signedOut) {
+      emit("sign_in_required");
+      return;
+    }
     if (currentUserId) {
       try {
         queueEntity("collection", { operationId: stableHash({ localState, clubState, accountId: currentUserId }), snapshot: true });
@@ -624,6 +666,7 @@ export function createCloudSync({
 
   async function signOut() {
     clearTimer();
+    signedOut = true;
     accountGeneration += 1;
     currentUserId = null;
     emit("sign_in_required");
@@ -661,12 +704,16 @@ export function createCloudSync({
       resolvedAt: now().toISOString()
     };
     writeJson(key, conflicts);
-    emit(resolution === "keep_local" ? "waiting_to_sync" : "synced");
+    emit("waiting_to_sync", {
+      conflictResolution: resolution,
+      conflictCount: 0
+    });
     return conflicts[conflictId];
   }
 
   return {
     migrate,
+    hydrate,
     sync,
     schedule,
     hydrate,

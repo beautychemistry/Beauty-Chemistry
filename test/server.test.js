@@ -919,6 +919,34 @@ test("chat returns a clear setup error when no API key is configured", async () 
   }
 });
 
+test("chat distinguishes provider quota exhaustion without exposing details", async () => {
+  const providerError = Object.assign(new Error("sensitive billing detail"), { status: 402, code: "insufficient_quota" });
+  const openAIClient = { responses: { create: async () => { throw providerError; } } };
+  await withServer(createApp({ openAIClient }), async baseUrl => {
+    const response = await fetch(`${baseUrl}/api/chat`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        authorization: `Bearer ${validTestToken}`
+      },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Hello" }] })
+    });
+    const body = await response.json();
+    assert.equal(response.status, 503);
+    assert.match(body.error, /credits or quota/i);
+    assert.doesNotMatch(body.error, /sensitive billing detail|insufficient_quota/);
+  });
+});
+
+test("forward security migration is replay-safe and preserves service binding", async () => {
+  const migration = await readFile(new URL("../supabase/migrations/20261230000000_security_request_service_binding.sql", import.meta.url), "utf8");
+  assert.match(migration, /to_regprocedure\('public\.reserve_ai_usage\(text,uuid\)'/);
+  assert.match(migration, /to_regprocedure\('public\.reserve_ai_usage_pre_f7\(text,uuid\)'/);
+  assert.match(migration, /request_id_service_mismatch/);
+  assert.match(migration, /grant execute on function public\.reserve_ai_usage\(text, uuid\)/);
+  assert.match(migration, /if to_regprocedure\('public\.reserve_ai_usage\(text,uuid\)'\) is not null/);
+});
+
 test("chat hides provider error details and returns a retryable failure", async () => {
   const providerError = Object.assign(new Error("sensitive provider response"), { status: 401, code: "invalid_api_key" });
   const openAIClient = { responses: { create: async () => { throw providerError; } } };
@@ -932,7 +960,7 @@ test("chat hides provider error details and returns a retryable failure", async 
       body: JSON.stringify({ messages: [{ role: "user", content: "Hello" }] })
     });
     const body = await response.json();
-    assert.equal(response.status, 502);
+    assert.equal(response.status, 503);
     assert.equal(body.retryable, true);
     assert.doesNotMatch(body.error, /sensitive provider response|invalid_api_key/);
   });
@@ -1489,7 +1517,7 @@ test("Shelf Scan hides OpenAI failure details and reports a retryable error", as
   await withServer(app, async baseUrl => {
     const response = await postShelfScan(baseUrl);
     const result = await response.json();
-    assert.equal(response.status, 502);
+    assert.equal(response.status, 503);
     assert.equal(result.retryable, true);
     assert.doesNotMatch(result.error, /provider image payload leaked|private_api_error/);
   });
@@ -1582,7 +1610,7 @@ test("ingredient extraction reports missing key, timeouts and provider errors sa
       assert.match((await timeout.json()).error, /timed out/);
       error = Object.assign(new Error("private secret"), { status: 401 });
       const failed = await post();
-      assert.equal(failed.status, 502);
+      assert.equal(failed.status, 503);
       assert.doesNotMatch(JSON.stringify(await failed.json()), /private secret/);
     });
   } finally { process.env.OPENAI_API_KEY = apiKey; }

@@ -1826,12 +1826,12 @@
       if (status === "conflict") renderConflictUI();
     }
 
-    function applyHydratedCollection(hydrated) {
+    function applyHydratedCollection(hydrated, options = {}) {
       if (!hydrated || !Array.isArray(hydrated.products) || !Array.isArray(hydrated.routines)) return;
       const hasLocalData = state.products.length || state.routines.length;
       const hasCloudData = hydrated.products.length || hydrated.routines.length || hydrated.beautyProfile;
       if (hasLocalData && !hasCloudData) return;
-      if (!hasLocalData && hasCloudData) {
+      if (options.replaceLocal || (!hasLocalData && hasCloudData)) {
         state.products = hydrated.products.map(normalizeProduct);
         state.routines = hydrated.routines.map(routine => ({
           ...routine,
@@ -4561,7 +4561,15 @@
       if (!cloudSync?.resolveConflict) return;
       cloudSync.resolveConflict(dialog.dataset.conflictId, "keep_cloud");
       dialog.close();
-      initializeCloudSync();
+      void (async () => {
+        try {
+          const hydrated = await cloudSync.hydrate();
+          applyHydratedCollection(hydrated, { replaceLocal: true });
+          renderSyncStatus({ status: "synced", conflictResolution: "keep_cloud", lastSuccessfulSyncAt: new Date().toISOString() });
+        } catch {
+          renderSyncStatus({ status: "sync_failed", errorCode: "network" });
+        }
+      })();
     });
 
     loadData();
